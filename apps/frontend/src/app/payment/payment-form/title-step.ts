@@ -7,7 +7,6 @@ import {
   viewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { TranslocoPipe } from '@jsverse/transloco';
 import { provideIcons } from '@ng-icons/core';
 import { lucideChevronLeft } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
@@ -16,6 +15,7 @@ import { HlmInputImports } from '@spartan-ng/helm/input';
 import { defaultTitle } from 'src/app/payment/money-input';
 import { NOW, PaymentDraft } from 'src/app/payment/payment-draft';
 import { LanguageService } from 'src/app/shared/i18n/language.service';
+import { TPipe } from 'src/app/shared/i18n/t.pipe';
 import { injectGoBack } from 'src/app/shared/navigation/back';
 import { GroupChip } from 'src/app/shared/ui/group-chip/group-chip';
 import { MobileShellImports } from 'src/app/shared/ui/mobile-shell/mobile-shell';
@@ -27,7 +27,7 @@ const TITLE_MAX_LENGTH = 255;
 @Component({
   selector: 'app-title-step',
   imports: [
-    TranslocoPipe,
+    TPipe,
     MobileShellImports,
     GroupChip,
     MoneyAmount,

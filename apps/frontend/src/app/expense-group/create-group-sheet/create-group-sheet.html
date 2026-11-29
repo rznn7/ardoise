@@ -1,9 +1,9 @@
 @let sheet = state();
 <div hlmSheetHeader>
   @if (sheet.step === 'invite') {
-    <h3 hlmSheetTitle>{{ 'group.create.created' | transloco }}</h3>
+    <h3 hlmSheetTitle>{{ 'group.create.created' | t }}</h3>
   } @else {
-    <h3 hlmSheetTitle>{{ 'group.create.title' | transloco }}</h3>
+    <h3 hlmSheetTitle>{{ 'group.create.title' | t }}</h3>
   }
 </div>
 @if (sheet.step === 'invite') {
@@ -11,7 +11,7 @@
 } @else {
   <form class="flex flex-col gap-4 p-4 pb-8">
     <div hlmField>
-      <label hlmFieldLabel for="group-name">{{ 'group.create.name' | transloco }}</label>
+      <label hlmFieldLabel for="group-name">{{ 'group.create.name' | t }}</label>
       <input
         #nameInput
         hlmInput
@@ -21,7 +21,7 @@
       />
     </div>
     <div hlmField>
-      <label hlmFieldLabel for="currency">{{ 'group.create.currency' | transloco }}</label>
+      <label hlmFieldLabel for="currency">{{ 'group.create.currency' | t }}</label>
       <hlm-native-select
         selectId="currency"
         [value]="currencyCode()"
@@ -40,13 +40,13 @@
       [disabled]="name().trim().length === 0"
       (click)="create()"
     >
-      {{ 'group.create.action' | transloco }}
+      {{ 'group.create.action' | t }}
     </button>
     @if (sheet.status === 'error') {
       <div class="flex flex-col gap-2">
-        <p appError>{{ 'group.create.failed' | transloco }}</p>
+        <p appError>{{ 'group.create.failed' | t }}</p>
         <button hlmBtn size="xl" type="button" variant="outline" (click)="create()">
-          {{ 'common.retry' | transloco }}
+          {{ 'common.retry' | t }}
         </button>
       </div>
     }

@@ -1,19 +1,19 @@
 @let panel = state();
 @if (panel.status === 'error') {
-  <p appError>{{ 'invite.panel.failed' | transloco }}</p>
+  <p appError>{{ 'invite.panel.failed' | t }}</p>
   <button hlmBtn size="xl" type="button" variant="outline" (click)="createLink()">
-    {{ 'invite.panel.retry' | transloco }}
+    {{ 'invite.panel.retry' | t }}
   </button>
 } @else {
   @let url = panel.status === 'ready' ? panel.url : '';
   <div hlmField>
-    <label hlmFieldLabel for="invite-link">{{ 'invite.panel.label' | transloco }}</label>
+    <label hlmFieldLabel for="invite-link">{{ 'invite.panel.label' | t }}</label>
     <input hlmInput id="invite-link" readonly [value]="url" />
   </div>
   <button hlmBtn size="xl" type="button" [disabled]="!url" (click)="copyLink(url)">
     <ng-icon hlm size="sm" [name]="copied() ? 'lucideCheck' : 'lucideCopy'" />
     <span [attr.role]="copied() ? 'status' : null">{{
-      copied() ? ('invite.panel.copied' | transloco) : ('invite.panel.copy' | transloco)
+      copied() ? ('invite.panel.copied' | t) : ('invite.panel.copy' | t)
     }}</span>
   </button>
   <button
@@ -24,12 +24,12 @@
     [disabled]="!url"
     (click)="shareLink(url)"
   >
-    {{ 'invite.panel.share' | transloco }}
+    {{ 'invite.panel.share' | t }}
   </button>
   @if (sharedViaCopy()) {
-    <p appMeta role="status" aria-live="polite">{{ 'invite.panel.sharedViaCopy' | transloco }}</p>
+    <p appMeta role="status" aria-live="polite">{{ 'invite.panel.sharedViaCopy' | t }}</p>
   }
   <button hlmBtn size="xl" type="button" variant="ghost" (click)="done.emit()">
-    {{ 'invite.panel.done' | transloco }}
+    {{ 'invite.panel.done' | t }}
   </button>
 }

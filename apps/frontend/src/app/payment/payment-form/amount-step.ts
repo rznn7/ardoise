@@ -7,7 +7,6 @@ import {
   viewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { TranslocoPipe } from '@jsverse/transloco';
 import { provideIcons } from '@ng-icons/core';
 import { lucideChevronLeft, lucideX } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
@@ -15,6 +14,7 @@ import { HlmIconImports } from '@spartan-ng/helm/icon';
 import { cashRegisterText } from 'src/app/payment/money-input';
 import { PaymentDraft } from 'src/app/payment/payment-draft';
 import { LanguageService } from 'src/app/shared/i18n/language.service';
+import { TPipe } from 'src/app/shared/i18n/t.pipe';
 import { injectGoBack } from 'src/app/shared/navigation/back';
 import { FigureInput } from 'src/app/shared/ui/figure-input/figure-input';
 import { GroupChip } from 'src/app/shared/ui/group-chip/group-chip';
@@ -32,7 +32,7 @@ const editedText = (event: Event, value: string, previous: string): string => {
 @Component({
   selector: 'app-amount-step',
   imports: [
-    TranslocoPipe,
+    TPipe,
     MobileShellImports,
     GroupChip,
     FigureInput,

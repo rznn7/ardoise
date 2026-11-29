@@ -11,7 +11,6 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { type AdminGroup } from '@ardoise/shared';
-import { TranslocoPipe } from '@jsverse/transloco';
 import { provideIcons } from '@ng-icons/core';
 import { lucideChevronLeft } from '@ng-icons/lucide';
 import { BrnSheetImports } from '@spartan-ng/brain/sheet';
@@ -21,6 +20,7 @@ import { HlmSheetImports } from '@spartan-ng/helm/sheet';
 import { AdminApiService } from 'src/app/admin/admin-api.service';
 import { expiresIn, groupMeta, shortDate } from 'src/app/admin/admin-dates';
 import { LanguageService } from 'src/app/shared/i18n/language.service';
+import { TPipe } from 'src/app/shared/i18n/t.pipe';
 import { injectGoBack } from 'src/app/shared/navigation/back';
 import { ToastService } from 'src/app/shared/toast.service';
 import { BalanceIndicator } from 'src/app/shared/ui/balance-indicator/balance-indicator';
@@ -42,7 +42,7 @@ const capitalised = (text: string): string => text.charAt(0).toUpperCase() + tex
 @Component({
   selector: 'app-admin-group',
   imports: [
-    TranslocoPipe,
+    TPipe,
     RouterLink,
     MobileShellImports,
     ListRowImports,

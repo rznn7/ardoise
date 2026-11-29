@@ -1,14 +1,14 @@
 import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
-import { TranslocoPipe } from '@jsverse/transloco';
 import { provideIcons } from '@ng-icons/core';
 import { lucideMinus, lucidePlus } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmIconImports } from '@spartan-ng/helm/icon';
+import { TPipe } from 'src/app/shared/i18n/t.pipe';
 
 @Component({
   selector: 'app-stepper',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TranslocoPipe, HlmButtonImports, HlmIconImports],
+  imports: [TPipe, HlmButtonImports, HlmIconImports],
   providers: [provideIcons({ lucideMinus, lucidePlus })],
   host: { class: 'flex items-center gap-2' },
   template: `
@@ -18,7 +18,7 @@ import { HlmIconImports } from '@spartan-ng/helm/icon';
       size="icon-lg"
       type="button"
       variant="outline"
-      [attr.aria-label]="'ui.stepper.fewer' | transloco: { name: label() }"
+      [attr.aria-label]="'ui.stepper.fewer' | t: { name: label() }"
       [disabled]="value() <= min()"
       (click)="step(-1)"
     >
@@ -31,7 +31,7 @@ import { HlmIconImports } from '@spartan-ng/helm/icon';
       size="icon-lg"
       type="button"
       variant="outline"
-      [attr.aria-label]="'ui.stepper.more' | transloco: { name: label() }"
+      [attr.aria-label]="'ui.stepper.more' | t: { name: label() }"
       (click)="step(1)"
     >
       <ng-icon hlm name="lucidePlus" size="sm" aria-hidden="true" />

@@ -2,7 +2,6 @@ import { Location, NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { type GroupMember, type SplitType } from '@ardoise/shared';
-import { TranslocoPipe } from '@jsverse/transloco';
 import { provideIcons } from '@ng-icons/core';
 import { lucideChevronLeft } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
@@ -14,6 +13,7 @@ import { FeedStore } from 'src/app/feed/feed-store';
 import { formatPercentInput } from 'src/app/payment/money-input';
 import { PaymentDraft } from 'src/app/payment/payment-draft';
 import { LanguageService } from 'src/app/shared/i18n/language.service';
+import { TPipe } from 'src/app/shared/i18n/t.pipe';
 import { type TranslationKey } from 'src/app/shared/i18n/translation-key';
 import { injectGoBack } from 'src/app/shared/navigation/back';
 import { GroupChip } from 'src/app/shared/ui/group-chip/group-chip';
@@ -43,7 +43,7 @@ const withTextOf = (
 @Component({
   selector: 'app-options-step',
   imports: [
-    TranslocoPipe,
+    TPipe,
     NgTemplateOutlet,
     MobileShellImports,
     GroupChip,

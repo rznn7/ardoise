@@ -8,7 +8,7 @@
         size="icon-lg"
         type="button"
         variant="ghost"
-        [attr.aria-label]="'settings.back' | transloco"
+        [attr.aria-label]="'settings.back' | t"
         (click)="back()"
       >
         <ng-icon hlm name="lucideChevronLeft" size="sm" aria-hidden="true" />
@@ -23,7 +23,7 @@
         <div
           class="flex flex-col gap-2 px-4 pt-4 pb-6"
           role="status"
-          [attr.aria-label]="'ui.loading' | transloco"
+          [attr.aria-label]="'ui.loading' | t"
         >
           <hlm-skeleton class="h-10 w-2/5" />
           <hlm-skeleton class="h-6 w-3/5" />
@@ -33,19 +33,19 @@
       @case ('not-found') {
         <app-page-state
           state="empty"
-          [heading]="'settlement.undone.title' | transloco"
-          [description]="'settlement.undone.description' | transloco"
+          [heading]="'settlement.undone.title' | t"
+          [description]="'settlement.undone.description' | t"
         >
           <a appPageStateAction hlmBtn size="xl" [routerLink]="groupUrl()">
-            {{ 'common.backToGroup' | transloco }}
+            {{ 'common.backToGroup' | t }}
           </a>
         </app-page-state>
       }
       @case ('error') {
         <app-page-state
           state="error"
-          [heading]="'settlement.loadFailed' | transloco"
-          [description]="'common.checkConnection' | transloco"
+          [heading]="'settlement.loadFailed' | t"
+          [description]="'common.checkConnection' | t"
           (retry)="retry()"
         />
       }
@@ -58,7 +58,7 @@
               [currency]="details.group.currencyCode"
             />
             <h1 appTitle>{{ label() }}</h1>
-            <p appMeta>{{ 'group.feed.repayment' | transloco }} · {{ date() }}</p>
+            <p appMeta>{{ 'group.feed.repayment' | t }} · {{ date() }}</p>
           </div>
 
           @if (canUndo()) {
@@ -72,7 +72,7 @@
                 type="button"
                 variant="outline"
               >
-                {{ 'balance.undo' | transloco }}
+                {{ 'balance.undo' | t }}
               </button>
             </div>
           }
@@ -81,10 +81,10 @@
     }
   </app-mobile-shell>
 
-  <hlm-sheet-content *brnSheetContent [closeLabel]="'ui.close' | transloco">
+  <hlm-sheet-content *brnSheetContent [closeLabel]="'ui.close' | t">
     <div hlmSheetHeader>
-      <h3 hlmSheetTitle>{{ 'settlement.confirmUndo.title' | transloco }}</h3>
-      <p hlmSheetDescription>{{ 'settlement.confirmUndo.description' | transloco }}</p>
+      <h3 hlmSheetTitle>{{ 'settlement.confirmUndo.title' | t }}</h3>
+      <p hlmSheetDescription>{{ 'settlement.confirmUndo.description' | t }}</p>
     </div>
     <div class="flex flex-col gap-3 p-4 pb-8">
       <button
@@ -94,10 +94,10 @@
         variant="destructive"
         (click)="sheet.close(); confirmUndo()"
       >
-        {{ 'balance.undo' | transloco }}
+        {{ 'balance.undo' | t }}
       </button>
       <button hlmBtn size="xl" type="button" variant="outline" (click)="sheet.close()">
-        {{ 'settings.signOut.cancel' | transloco }}
+        {{ 'settings.signOut.cancel' | t }}
       </button>
     </div>
   </hlm-sheet-content>

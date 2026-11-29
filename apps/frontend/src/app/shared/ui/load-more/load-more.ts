@@ -9,16 +9,16 @@ import {
   output,
   viewChild,
 } from '@angular/core';
-import { TranslocoPipe } from '@jsverse/transloco';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmSpinnerImports } from '@spartan-ng/helm/spinner';
+import { TPipe } from 'src/app/shared/i18n/t.pipe';
 import { type More } from 'src/app/shared/paged-list';
 import { AppTextImports } from 'src/app/shared/ui/text/text';
 
 @Component({
   selector: 'app-load-more',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TranslocoPipe, HlmButtonImports, HlmSpinnerImports, AppTextImports],
+  imports: [TPipe, HlmButtonImports, HlmSpinnerImports, AppTextImports],
   host: { class: 'flex flex-col' },
   template: `
     @switch (state()) {
@@ -29,16 +29,16 @@ import { AppTextImports } from 'src/app/shared/ui/text/text';
         <div
           role="status"
           class="flex justify-center py-6"
-          [attr.aria-label]="'ui.loadingMore' | transloco"
+          [attr.aria-label]="'ui.loadingMore' | t"
         >
           <hlm-spinner aria-hidden="true" />
         </div>
       }
       @case ('error') {
         <div class="flex items-center justify-between gap-3 px-4 py-3">
-          <p appError>{{ 'ui.loadMoreFailed' | transloco }}</p>
+          <p appError>{{ 'ui.loadMoreFailed' | t }}</p>
           <button hlmBtn variant="ghost" size="sm" type="button" (click)="retry.emit()">
-            {{ 'common.retry' | transloco }}
+            {{ 'common.retry' | t }}
           </button>
         </div>
       }

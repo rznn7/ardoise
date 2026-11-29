@@ -7,7 +7,7 @@
         size="icon-lg"
         type="button"
         variant="ghost"
-        [attr.aria-label]="'settings.back' | transloco"
+        [attr.aria-label]="'settings.back' | t"
         (click)="backToOptions()"
       >
         <ng-icon hlm name="lucideChevronLeft" size="sm" aria-hidden="true" />
@@ -19,7 +19,7 @@
         size="icon-lg"
         type="button"
         variant="ghost"
-        [attr.aria-label]="'settings.signOut.cancel' | transloco"
+        [attr.aria-label]="'settings.signOut.cancel' | t"
         (click)="cancel()"
       >
         <ng-icon hlm name="lucideX" size="sm" aria-hidden="true" />
@@ -40,7 +40,7 @@
           enterkeyhint="next"
           id="payment-amount"
           inputmode="numeric"
-          [placeholder]="'payment.form.amountPlaceholder' | transloco"
+          [placeholder]="'payment.form.amountPlaceholder' | t"
           [value]="draft.amountText()"
           (click)="caretToEnd()"
           (focus)="caretToEnd()"
@@ -48,10 +48,10 @@
         />
         <span appTitle>{{ draft.group()?.currencyCode }}</span>
       </div>
-      <label appMeta for="payment-amount">{{ 'payment.form.amount' | transloco }}</label>
+      <label appMeta for="payment-amount">{{ 'payment.form.amount' | t }}</label>
     </div>
     <button class="mt-auto w-full" hlmBtn size="xl" type="submit" [disabled]="!canContinue()">
-      {{ editing() ? ('invite.panel.done' | transloco) : ('payment.form.next' | transloco) }}
+      {{ editing() ? ('invite.panel.done' | t) : ('payment.form.next' | t) }}
     </button>
   </form>
 </app-mobile-shell>

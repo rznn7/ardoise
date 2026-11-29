@@ -10,23 +10,23 @@
       @case ('forbidden') {
         <app-page-state
           state="empty"
-          [heading]="'group.forbidden.title' | transloco"
-          [description]="'group.forbidden.description' | transloco"
+          [heading]="'group.forbidden.title' | t"
+          [description]="'group.forbidden.description' | t"
         >
           <a appPageStateAction hlmBtn routerLink="/home" size="xl" [replaceUrl]="true">
-            {{ 'group.backToGroups' | transloco }}
+            {{ 'group.backToGroups' | t }}
           </a>
         </app-page-state>
       }
       @case ('error') {
         <app-page-state
           state="error"
-          [heading]="'group.loadFailed' | transloco"
-          [description]="'common.checkConnection' | transloco"
+          [heading]="'group.loadFailed' | t"
+          [description]="'common.checkConnection' | t"
           (retry)="retryGroup()"
         >
           <a appPageStateAction hlmBtn routerLink="/home" size="xl" [replaceUrl]="true">
-            {{ 'group.backToGroups' | transloco }}
+            {{ 'group.backToGroups' | t }}
           </a>
         </app-page-state>
       }
@@ -39,7 +39,7 @@
               size="icon-lg"
               type="button"
               variant="inverted-outline"
-              [attr.aria-label]="'group.backToGroups' | transloco"
+              [attr.aria-label]="'group.backToGroups' | t"
               (click)="goBack('/home')"
             >
               <ng-icon hlm name="lucideChevronLeft" size="sm" aria-hidden="true" />
@@ -53,7 +53,7 @@
                 size="icon-lg"
                 type="button"
                 variant="inverted-outline"
-                [attr.aria-label]="'group.menu' | transloco"
+                [attr.aria-label]="'group.menu' | t"
                 (click)="inviting.set(false)"
               >
                 <ng-icon hlm name="lucideEllipsis" size="sm" aria-hidden="true" />
@@ -103,14 +103,14 @@
               hlmToggleGroup
               type="single"
               variant="outline"
-              [attr.aria-label]="'group.view' | transloco"
+              [attr.aria-label]="'group.view' | t"
               [nullable]="false"
               [value]="tab()"
               (valueChange)="selectTab($event)"
             >
               <button class="h-11 flex-1" hlmToggleGroupItem value="payments">Payments</button>
               <button class="h-11 flex-1" hlmToggleGroupItem value="balances">
-                {{ 'group.tabs.balances' | transloco }}
+                {{ 'group.tabs.balances' | t }}
               </button>
             </div>
           </div>
@@ -141,8 +141,8 @@
               @case ('error') {
                 <app-page-state
                   state="error"
-                  [heading]="'group.feed.loadFailed' | transloco"
-                  [description]="'common.checkConnection' | transloco"
+                  [heading]="'group.feed.loadFailed' | t"
+                  [description]="'common.checkConnection' | t"
                   (retry)="retryFeed()"
                 />
               }
@@ -150,11 +150,11 @@
                 @if (currentFeed.rows.length === 0) {
                   <app-page-state
                     state="empty"
-                    [heading]="'group.feed.empty.title' | transloco"
+                    [heading]="'group.feed.empty.title' | t"
                     [description]="
                       isModerator()
-                        ? ('group.feed.empty.moderator' | transloco)
-                        : ('group.feed.empty.member' | transloco)
+                        ? ('group.feed.empty.moderator' | t)
+                        : ('group.feed.empty.member' | t)
                     "
                   />
                 } @else {
@@ -177,16 +177,16 @@
                                   <app-list-row>
                                     <span appListRowTitle>{{ row.payment.title }}</span>
                                     @if (row.pending) {
-                                      <span appListRowMeta>{{ 'common.saving' | transloco }}</span>
+                                      <span appListRowMeta>{{ 'common.saving' | t }}</span>
                                     } @else {
                                       <span appListRowMeta>
                                         {{
                                           'payment.meta.paidBy'
-                                            | transloco
+                                            | t
                                               : {
                                                   name:
                                                     payerNames().get(row.payment.payerMemberId) ??
-                                                    ('payment.meta.someone' | transloco),
+                                                    ('payment.meta.someone' | t),
                                                 }
                                         }}
                                       </span>
@@ -210,8 +210,8 @@
                                     <span appListRowTitle>{{ repaymentLabel(row) }}</span>
                                     <span appListRowMeta>{{
                                       row.pending
-                                        ? ('common.saving' | transloco)
-                                        : ('group.feed.repaymnt' | transloco)
+                                        ? ('common.saving' | t)
+                                        : ('group.feed.repaymnt' | t)
                                     }}</span>
                                     <app-money-amount
                                       appListRowTrailing
@@ -249,17 +249,17 @@
         hlmBtn
         routerLink="payments/new/amount"
         size="fab"
-        [attr.aria-label]="'group.addPayment' | transloco"
+        [attr.aria-label]="'group.addPayment' | t"
       >
         <ng-icon hlm name="lucidePlus" size="sm" aria-hidden="true" />
       </a>
     }
   </app-mobile-shell>
 
-  <hlm-sheet-content *brnSheetContent [closeLabel]="'ui.close' | transloco">
+  <hlm-sheet-content *brnSheetContent [closeLabel]="'ui.close' | t">
     <div hlmSheetHeader>
       <h3 hlmSheetTitle>
-        {{ inviting() ? ('group.invite' | transloco) : ('group.sheetTitle' | transloco) }}
+        {{ inviting() ? ('group.invite' | t) : ('group.sheetTitle' | t) }}
       </h3>
     </div>
     @if (inviting()) {
@@ -268,7 +268,7 @@
       <div class="flex flex-col p-4 pb-8">
         <button hlmBtn size="xl" type="button" variant="ghost" (click)="inviting.set(true)">
           <ng-icon hlm name="lucideUserPlus" size="sm" aria-hidden="true" />
-          <span>{{ 'group.invite' | transloco }}</span>
+          <span>{{ 'group.invite' | t }}</span>
         </button>
       </div>
     }

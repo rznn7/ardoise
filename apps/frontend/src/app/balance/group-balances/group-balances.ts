@@ -4,7 +4,6 @@ import {
   type GroupMember,
   type SettlementResponse,
 } from '@ardoise/shared';
-import { TranslocoPipe } from '@jsverse/transloco';
 import { provideIcons } from '@ng-icons/core';
 import { lucideChevronRight, lucideCircleCheck } from '@ng-icons/lucide';
 import { BrnSheetImports } from '@spartan-ng/brain/sheet';
@@ -21,6 +20,7 @@ import {
 import { type BalancesState } from 'src/app/balance/balance-store';
 import { dayLabel } from 'src/app/payment/day-label';
 import { LanguageService } from 'src/app/shared/i18n/language.service';
+import { TPipe } from 'src/app/shared/i18n/t.pipe';
 import { type More } from 'src/app/shared/paged-list';
 import { BalanceBar } from 'src/app/shared/ui/balance-bar/balance-bar';
 import { BalanceIndicator } from 'src/app/shared/ui/balance-indicator/balance-indicator';
@@ -47,7 +47,7 @@ type SelectedRow =
 @Component({
   selector: 'app-group-balances',
   imports: [
-    TranslocoPipe,
+    TPipe,
     LoadMore,
     BalanceBar,
     BalanceIndicator,

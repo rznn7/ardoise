@@ -1,7 +1,6 @@
 import { Component, effect, inject, input, signal, untracked } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { type AdminOverview } from '@ardoise/shared';
-import { TranslocoPipe } from '@jsverse/transloco';
 import { provideIcons } from '@ng-icons/core';
 import { lucideChevronLeft, lucideChevronRight } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
@@ -10,6 +9,7 @@ import { HlmToggleGroupImports } from '@spartan-ng/helm/toggle-group';
 import { AdminApiService } from 'src/app/admin/admin-api.service';
 import { groupsLabel, signedInLabel } from 'src/app/admin/admin-dates';
 import { LanguageService } from 'src/app/shared/i18n/language.service';
+import { TPipe } from 'src/app/shared/i18n/t.pipe';
 import { injectGoBack } from 'src/app/shared/navigation/back';
 import { ListRowImports } from 'src/app/shared/ui/list-row/list-row';
 import { MobileShellImports } from 'src/app/shared/ui/mobile-shell/mobile-shell';
@@ -28,7 +28,7 @@ const toTab = (value: string | undefined): AdminTab => (value === 'groups' ? 'gr
 @Component({
   selector: 'app-admin-overview',
   imports: [
-    TranslocoPipe,
+    TPipe,
     RouterLink,
     MobileShellImports,
     ListRowImports,

@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { USER_NAME_MAX_LENGTH } from '@ardoise/shared';
-import { TranslocoPipe } from '@jsverse/transloco';
 import { provideIcons } from '@ng-icons/core';
 import { lucideChevronLeft, lucideChevronRight } from '@ng-icons/lucide';
 import { BrnSheetImports } from '@spartan-ng/brain/sheet';
@@ -15,6 +14,7 @@ import { HlmToggleGroupImports } from '@spartan-ng/helm/toggle-group';
 import { AuthService } from 'src/app/auth/auth.service';
 import { LanguageService } from 'src/app/shared/i18n/language.service';
 import { type LanguagePreference, LANGUAGES } from 'src/app/shared/i18n/languages';
+import { TPipe } from 'src/app/shared/i18n/t.pipe';
 import { injectGoBack } from 'src/app/shared/navigation/back';
 import { type ThemePreference, ThemeService } from 'src/app/shared/theme/theme.service';
 import { ListRowImports } from 'src/app/shared/ui/list-row/list-row';
@@ -29,7 +29,7 @@ type RequestState = 'idle' | 'busy' | 'failed';
   selector: 'app-settings',
   templateUrl: './settings.html',
   imports: [
-    TranslocoPipe,
+    TPipe,
     MobileShellImports,
     AppTextImports,
     ListRowImports,

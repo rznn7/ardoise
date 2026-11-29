@@ -13,7 +13,6 @@ import {
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { USER_NAME_MAX_LENGTH } from '@ardoise/shared';
-import { TranslocoPipe } from '@jsverse/transloco';
 import { provideIcons } from '@ng-icons/core';
 import {
   lucideCircleCheck,
@@ -30,6 +29,7 @@ import { AuthService } from 'src/app/auth/auth.service';
 import { LastGroupService } from 'src/app/expense-group/last-group.service';
 import { AcceptInviteFlow } from 'src/app/invite-link/accept-invite-flow.service';
 import { InviteLinkApiService } from 'src/app/invite-link/invite-link-api.service';
+import { TPipe } from 'src/app/shared/i18n/t.pipe';
 import { HeroScreen } from 'src/app/shared/ui/hero-screen/hero-screen';
 import { MobileShellImports } from 'src/app/shared/ui/mobile-shell/mobile-shell';
 import { AppTextImports } from 'src/app/shared/ui/text/text';
@@ -54,7 +54,7 @@ const SUCCESS_DISPLAY_MS = 800;
   selector: 'app-accept-invite',
   templateUrl: './accept-invite.html',
   imports: [
-    TranslocoPipe,
+    TPipe,
     MobileShellImports,
     HeroScreen,
     AppTextImports,

@@ -1,6 +1,5 @@
 import { Component, inject, output, signal } from '@angular/core';
 import { type ExpenseGroupSummary } from '@ardoise/shared';
-import { TranslocoPipe } from '@jsverse/transloco';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmFieldImports } from '@spartan-ng/helm/field';
 import { HlmInputImports } from '@spartan-ng/helm/input';
@@ -8,6 +7,7 @@ import { HlmNativeSelectImports } from '@spartan-ng/helm/native-select';
 import { HlmSheetImports } from '@spartan-ng/helm/sheet';
 import { ExpenseGroupApiService } from 'src/app/expense-group/expense-group-api.service';
 import { InviteLinkPanel } from 'src/app/invite-link/invite-link-panel/invite-link-panel';
+import { TPipe } from 'src/app/shared/i18n/t.pipe';
 import { AppTextImports } from 'src/app/shared/ui/text/text';
 
 type SheetState =
@@ -16,7 +16,7 @@ type SheetState =
 @Component({
   selector: 'app-create-group-sheet',
   imports: [
-    TranslocoPipe,
+    TPipe,
     HlmButtonImports,
     HlmSheetImports,
     HlmFieldImports,

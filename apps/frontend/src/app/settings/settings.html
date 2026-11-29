@@ -7,17 +7,17 @@
         size="icon-lg"
         type="button"
         variant="ghost"
-        [attr.aria-label]="'settings.back' | transloco"
+        [attr.aria-label]="'settings.back' | t"
         (click)="back()"
       >
         <ng-icon hlm name="lucideChevronLeft" size="sm" aria-hidden="true" />
       </button>
-      <h1 appTitle>{{ 'settings.title' | transloco }}</h1>
+      <h1 appTitle>{{ 'settings.title' | t }}</h1>
     </div>
 
     <div class="flex min-h-full flex-col">
       <section class="flex flex-col gap-2 pt-6" aria-labelledby="profile-heading">
-        <h2 appEyebrow class="px-4" id="profile-heading">{{ 'settings.profile' | transloco }}</h2>
+        <h2 appEyebrow class="px-4" id="profile-heading">{{ 'settings.profile' | t }}</h2>
         <hlm-sheet #nameSheet="hlmSheet" side="bottom">
           <div class="border-y border-border">
             <button
@@ -27,7 +27,7 @@
               (click)="startRename()"
             >
               <app-list-row>
-                <span appListRowTitle>{{ 'settings.name' | transloco }}</span>
+                <span appListRowTitle>{{ 'settings.name' | t }}</span>
                 <span appListRowTrailing class="flex items-center gap-1 text-muted-foreground">
                   <span appMeta>{{ name() }}</span>
                   <ng-icon hlm name="lucideChevronRight" size="sm" aria-hidden="true" />
@@ -36,14 +36,14 @@
             </button>
           </div>
 
-          <hlm-sheet-content *brnSheetContent [closeLabel]="'ui.close' | transloco">
+          <hlm-sheet-content *brnSheetContent [closeLabel]="'ui.close' | t">
             <form
               class="flex flex-col"
               (submit)="saveName($event, nameSheet.close.bind(nameSheet))"
             >
               <div hlmSheetHeader>
-                <h3 hlmSheetTitle>{{ 'settings.yourName' | transloco }}</h3>
-                <p hlmSheetDescription>{{ 'settings.nameHint' | transloco }}</p>
+                <h3 hlmSheetTitle>{{ 'settings.yourName' | t }}</h3>
+                <p hlmSheetDescription>{{ 'settings.nameHint' | t }}</p>
               </div>
               <div class="flex flex-col gap-3 p-4 pb-8">
                 <input
@@ -52,32 +52,32 @@
                   class="h-11"
                   enterkeyhint="done"
                   hlmInput
-                  [attr.aria-label]="'settings.yourName' | transloco"
+                  [attr.aria-label]="'settings.yourName' | t"
                   [maxLength]="nameMaxLength"
                   [readOnly]="renameState() === 'busy'"
                   [value]="draft()"
                   (input)="draft.set(nameInput.value)"
                 />
                 @if (renameState() === 'failed') {
-                  <p appError role="alert">{{ 'settings.saveFailed' | transloco }}</p>
+                  <p appError role="alert">{{ 'settings.saveFailed' | t }}</p>
                 }
                 <button hlmBtn size="xl" type="submit" [disabled]="!canSave()">
                   @if (renameState() === 'busy') {
                     <hlm-spinner aria-hidden="true" />
-                    {{ 'common.saving' | transloco }}
+                    {{ 'common.saving' | t }}
                   } @else {
-                    {{ 'common.save' | transloco }}
+                    {{ 'common.save' | t }}
                   }
                 </button>
               </div>
             </form>
           </hlm-sheet-content>
         </hlm-sheet>
-        <p appMeta class="px-4">{{ 'settings.nameHint' | transloco }}</p>
+        <p appMeta class="px-4">{{ 'settings.nameHint' | t }}</p>
       </section>
 
       <section class="flex flex-col gap-2 px-4 pt-6" aria-labelledby="theme-heading">
-        <h2 appEyebrow id="theme-heading">{{ 'settings.theme.title' | transloco }}</h2>
+        <h2 appEyebrow id="theme-heading">{{ 'settings.theme.title' | t }}</h2>
         <div
           aria-labelledby="theme-heading"
           class="w-full"
@@ -89,19 +89,19 @@
           (valueChange)="selectTheme($event)"
         >
           <button class="h-11 flex-1" hlmToggleGroupItem value="system">
-            {{ 'settings.theme.system' | transloco }}
+            {{ 'settings.theme.system' | t }}
           </button>
           <button class="h-11 flex-1" hlmToggleGroupItem value="light">
-            {{ 'settings.theme.light' | transloco }}
+            {{ 'settings.theme.light' | t }}
           </button>
           <button class="h-11 flex-1" hlmToggleGroupItem value="dark">
-            {{ 'settings.theme.dark' | transloco }}
+            {{ 'settings.theme.dark' | t }}
           </button>
         </div>
       </section>
 
       <section class="flex flex-col gap-2 px-4 pt-6" aria-labelledby="language-heading">
-        <h2 appEyebrow id="language-heading">{{ 'settings.language.title' | transloco }}</h2>
+        <h2 appEyebrow id="language-heading">{{ 'settings.language.title' | t }}</h2>
         <div
           aria-labelledby="language-heading"
           class="w-full"
@@ -113,7 +113,7 @@
           (valueChange)="selectLanguage($event)"
         >
           <button class="h-11 flex-1" hlmToggleGroupItem value="system">
-            {{ 'settings.language.system' | transloco }}
+            {{ 'settings.language.system' | t }}
           </button>
           @for (option of languages; track option.code) {
             <button
@@ -132,7 +132,7 @@
         <button class="block w-full text-left" hlmSheetTrigger type="button">
           <app-list-row>
             <span appListRowTitle class="text-destructive">{{
-              'settings.signOut.action' | transloco
+              'settings.signOut.action' | t
             }}</span>
           </app-list-row>
         </button>
@@ -142,14 +142,14 @@
     </div>
   </app-mobile-shell>
 
-  <hlm-sheet-content *brnSheetContent [closeLabel]="'ui.close' | transloco">
+  <hlm-sheet-content *brnSheetContent [closeLabel]="'ui.close' | t">
     <div hlmSheetHeader>
-      <h3 hlmSheetTitle>{{ 'settings.signOut.title' | transloco }}</h3>
-      <p hlmSheetDescription>{{ 'settings.signOut.description' | transloco }}</p>
+      <h3 hlmSheetTitle>{{ 'settings.signOut.title' | t }}</h3>
+      <p hlmSheetDescription>{{ 'settings.signOut.description' | t }}</p>
     </div>
     <div class="flex flex-col gap-3 p-4 pb-8">
       @if (signOutState() === 'failed') {
-        <p appError role="alert">{{ 'settings.signOut.failed' | transloco }}</p>
+        <p appError role="alert">{{ 'settings.signOut.failed' | t }}</p>
       }
       <button
         hlmBtn
@@ -161,13 +161,13 @@
       >
         @if (signOutState() === 'busy') {
           <hlm-spinner aria-hidden="true" />
-          {{ 'settings.signOut.busy' | transloco }}
+          {{ 'settings.signOut.busy' | t }}
         } @else {
-          {{ 'settings.signOut.action' | transloco }}
+          {{ 'settings.signOut.action' | t }}
         }
       </button>
       <button hlmBtn size="xl" type="button" variant="outline" (click)="signOutSheet.close()">
-        {{ 'settings.signOut.cancel' | transloco }}
+        {{ 'settings.signOut.cancel' | t }}
       </button>
     </div>
   </hlm-sheet-content>

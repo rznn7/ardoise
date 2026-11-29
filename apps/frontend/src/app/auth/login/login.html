@@ -4,19 +4,19 @@
   @case ('idle') {
     <button hlmBtn class="w-full" variant="inverted" size="xl" (click)="login()">
       <ng-icon name="lucideKeyRound" />
-      <span>{{ 'auth.login.action' | transloco }}</span>
+      <span>{{ 'auth.login.action' | t }}</span>
     </button>
   }
   @case ('loading') {
     <button hlmBtn class="w-full" variant="inverted" size="xl" [disabled]="true">
-      <hlm-spinner [aria-label]="'ui.loading' | transloco" />
-      <span>{{ 'auth.login.busy' | transloco }}</span>
+      <hlm-spinner [aria-label]="'ui.loading' | t" />
+      <span>{{ 'auth.login.busy' | t }}</span>
     </button>
   }
   @case ('error') {
     <button hlmBtn class="w-full" variant="inverted" size="xl" (click)="login()">
       <ng-icon name="lucideRefreshCw" data-icon="inline-end" />
-      <span>{{ 'auth.login.retry' | transloco }}</span>
+      <span>{{ 'auth.login.retry' | t }}</span>
     </button>
   }
 }

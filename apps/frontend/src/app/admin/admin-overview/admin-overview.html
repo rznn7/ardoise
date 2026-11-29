@@ -7,7 +7,7 @@
       size="icon-lg"
       type="button"
       variant="ghost"
-      [attr.aria-label]="'settings.back' | transloco"
+      [attr.aria-label]="'settings.back' | t"
       (click)="goBack('/home')"
     >
       <ng-icon hlm name="lucideChevronLeft" size="sm" aria-hidden="true" />
@@ -15,8 +15,8 @@
   </div>
 
   <div class="flex flex-col gap-1 px-4 pt-2 pb-4">
-    <h1 appFigure>{{ 'admin.title' | transloco }}</h1>
-    <p appMeta>{{ 'admin.instance' | transloco: { host } }}</p>
+    <h1 appFigure>{{ 'admin.title' | t }}</h1>
+    <p appMeta>{{ 'admin.instance' | t: { host } }}</p>
   </div>
 
   @switch (current.status) {
@@ -26,8 +26,8 @@
     @case ('error') {
       <app-page-state
         state="error"
-        [heading]="'admin.overview.loadFailed' | transloco"
-        [description]="'common.checkConnection' | transloco"
+        [heading]="'admin.overview.loadFailed' | t"
+        [description]="'common.checkConnection' | t"
         (retry)="load()"
       />
     }
@@ -35,15 +35,15 @@
       @let overview = current.overview;
       <dl class="grid grid-cols-3 gap-2 px-4 pb-4">
         <div class="flex flex-col gap-1 rounded-lg border border-border p-3">
-          <dt appEyebrow class="order-2">{{ 'admin.users' | transloco }}</dt>
+          <dt appEyebrow class="order-2">{{ 'admin.users' | t }}</dt>
           <dd appTitle class="order-1">{{ overview.counts.users }}</dd>
         </div>
         <div class="flex flex-col gap-1 rounded-lg border border-border p-3">
-          <dt appEyebrow class="order-2">{{ 'admin.groups' | transloco }}</dt>
+          <dt appEyebrow class="order-2">{{ 'admin.groups' | t }}</dt>
           <dd appTitle class="order-1">{{ overview.counts.groups }}</dd>
         </div>
         <div class="flex flex-col gap-1 rounded-lg border border-border p-3">
-          <dt appEyebrow class="order-2">{{ 'group.tabs.payments' | transloco }}</dt>
+          <dt appEyebrow class="order-2">{{ 'group.tabs.payments' | t }}</dt>
           <dd appTitle class="order-1">{{ overview.counts.payments }}</dd>
         </div>
       </dl>
@@ -54,16 +54,16 @@
           hlmToggleGroup
           type="single"
           variant="outline"
-          [attr.aria-label]="'group.view' | transloco"
+          [attr.aria-label]="'group.view' | t"
           [nullable]="false"
           [value]="tab()"
           (valueChange)="selectTab($event)"
         >
           <button class="h-11 flex-1" hlmToggleGroupItem value="users">
-            {{ 'admin.users' | transloco }}
+            {{ 'admin.users' | t }}
           </button>
           <button class="h-11 flex-1" hlmToggleGroupItem value="groups">
-            {{ 'admin.groups' | transloco }}
+            {{ 'admin.groups' | t }}
           </button>
         </div>
       </div>
@@ -79,7 +79,7 @@
                       {{ user.name }}
                       @if (user.role === 'admin') {
                         <span appMeta class="rounded-sm border border-border px-1">{{
-                          'admin.badge' | transloco
+                          'admin.badge' | t
                         }}</span>
                       }
                     </span>

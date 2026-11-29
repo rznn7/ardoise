@@ -1,5 +1,4 @@
 import { Component, inject, input, type OnInit, output, signal } from '@angular/core';
-import { TranslocoPipe } from '@jsverse/transloco';
 import { provideIcons } from '@ng-icons/core';
 import { lucideCheck, lucideCopy } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
@@ -8,6 +7,7 @@ import { HlmIconImports } from '@spartan-ng/helm/icon';
 import { HlmInputImports } from '@spartan-ng/helm/input';
 import { InviteLinkApiService } from 'src/app/invite-link/invite-link-api.service';
 import { ClipboardService } from 'src/app/shared/clipboard.service';
+import { TPipe } from 'src/app/shared/i18n/t.pipe';
 import { ShareService } from 'src/app/shared/share.service';
 import { AppTextImports } from 'src/app/shared/ui/text/text';
 
@@ -18,7 +18,7 @@ const INVITE_EXPIRY_MS = 24 * 60 * 60 * 1000;
 @Component({
   selector: 'app-invite-link-panel',
   imports: [
-    TranslocoPipe,
+    TPipe,
     HlmButtonImports,
     HlmIconImports,
     HlmFieldImports,

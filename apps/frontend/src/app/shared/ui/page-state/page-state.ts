@@ -7,10 +7,10 @@ import {
   input,
   output,
 } from '@angular/core';
-import { TranslocoPipe } from '@jsverse/transloco';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmEmptyImports } from '@spartan-ng/helm/empty';
 import { HlmSkeletonImports } from '@spartan-ng/helm/skeleton';
+import { TPipe } from 'src/app/shared/i18n/t.pipe';
 
 export type PageStateKind = 'loading' | 'empty' | 'error';
 
@@ -20,13 +20,13 @@ export class PageStateAction {}
 @Component({
   selector: 'app-page-state',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TranslocoPipe, NgTemplateOutlet, HlmEmptyImports, HlmSkeletonImports, HlmButtonImports],
+  imports: [TPipe, NgTemplateOutlet, HlmEmptyImports, HlmSkeletonImports, HlmButtonImports],
   host: { class: 'flex flex-1 flex-col' },
   template: `
     <ng-template #action><ng-content select="[appPageStateAction]" /></ng-template>
     @switch (state()) {
       @case ('loading') {
-        <div role="status" class="flex flex-col" [attr.aria-label]="'ui.loading' | transloco">
+        <div role="status" class="flex flex-col" [attr.aria-label]="'ui.loading' | t">
           @for (row of rows(); track row) {
             <div class="flex items-center gap-3 border-b border-border px-4 py-3">
               <hlm-skeleton class="size-7" />
@@ -62,7 +62,7 @@ export class PageStateAction {}
           </hlm-empty-header>
           <hlm-empty-content>
             <button hlmBtn variant="outline" size="xl" type="button" (click)="retry.emit()">
-              {{ 'common.retry' | transloco }}
+              {{ 'common.retry' | t }}
             </button>
             <ng-container [ngTemplateOutlet]="action" />
           </hlm-empty-content>

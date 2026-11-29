@@ -6,7 +6,7 @@
       size="icon-lg"
       type="button"
       variant="ghost"
-      [attr.aria-label]="'settings.back' | transloco"
+      [attr.aria-label]="'settings.back' | t"
       (click)="back()"
     >
       <ng-icon hlm name="lucideChevronLeft" size="sm" aria-hidden="true" />
@@ -46,7 +46,7 @@
               <option hlmNativeSelectOption [value]="row.id">{{ row.name }}</option>
             }
           </hlm-native-select>
-          <label appMeta for="payment-payer">{{ 'payment.form.paidBy' | transloco }}</label>
+          <label appMeta for="payment-payer">{{ 'payment.form.paidBy' | t }}</label>
         </div>
         <div class="flex min-w-0 flex-col gap-2">
           <input
@@ -58,7 +58,7 @@
             [value]="draft.date()"
             (input)="draft.date.set(dateInput.value)"
           />
-          <label appMeta for="payment-date">{{ 'payment.form.date' | transloco }}</label>
+          <label appMeta for="payment-date">{{ 'payment.form.date' | t }}</label>
         </div>
       </div>
 
@@ -67,14 +67,14 @@
         hlmToggleGroup
         type="single"
         variant="outline"
-        [attr.aria-label]="'payment.form.split.label' | transloco"
+        [attr.aria-label]="'payment.form.split.label' | t"
         [nullable]="false"
         [value]="draft.splitType()"
         (valueChange)="selectSplit($event)"
       >
         @for (mode of splitModes; track mode.type) {
           <button class="h-11 flex-1" hlmToggleGroupItem [value]="mode.type">
-            {{ mode.labelKey | transloco }}
+            {{ mode.labelKey | t }}
           </button>
         }
       </div>
@@ -141,7 +141,7 @@
                   hlmInput
                   inputmode="decimal"
                   placeholder="0"
-                  [attr.aria-label]="'payment.form.percentFor' | transloco: { name: row.name }"
+                  [attr.aria-label]="'payment.form.percentFor' | t: { name: row.name }"
                   [value]="draft.percentTexts().get(row.id) ?? ''"
                   (input)="setPercent(row.id, percentInput.value)"
                 />
@@ -156,8 +156,8 @@
                   class="h-11 w-28"
                   hlmInput
                   inputmode="decimal"
-                  [placeholder]="'payment.form.amountPlaceholder' | transloco"
-                  [attr.aria-label]="'payment.form.amountFor' | transloco: { name: row.name }"
+                  [placeholder]="'payment.form.amountPlaceholder' | t"
+                  [attr.aria-label]="'payment.form.amountFor' | t: { name: row.name }"
                   [value]="draft.exactTexts().get(row.id) ?? ''"
                   (input)="setExact(row.id, exactInput.value)"
                 />
@@ -175,7 +175,7 @@
             {{ total.percentText }}
           } @else if (draft.group(); as group) {
             <app-money-amount [cents]="total.entered" [currency]="group.currencyCode" />
-            {{ 'payment.form.of' | transloco }}
+            {{ 'payment.form.of' | t }}
             <app-money-amount [cents]="total.target" [currency]="group.currencyCode" />
           }
         </ng-template>
@@ -193,7 +193,7 @@
         [disabled]="!draft.valid()"
         (click)="save()"
       >
-        {{ 'common.save' | transloco }}
+        {{ 'common.save' | t }}
       </button>
     </div>
   </div>

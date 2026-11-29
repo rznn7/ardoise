@@ -6,7 +6,7 @@
       size="icon-lg"
       type="button"
       variant="ghost"
-      [attr.aria-label]="'settings.back' | transloco"
+      [attr.aria-label]="'settings.back' | t"
       (click)="back()"
     >
       <ng-icon hlm name="lucideChevronLeft" size="sm" aria-hidden="true" />
@@ -37,10 +37,10 @@
         [value]="draft.title()"
         (input)="draft.title.set(titleInput.value)"
       />
-      <label appMeta for="payment-title">{{ 'payment.form.title' | transloco }}</label>
+      <label appMeta for="payment-title">{{ 'payment.form.title' | t }}</label>
     </div>
     <button class="mt-auto w-full" hlmBtn size="xl" type="submit">
-      {{ editing() ? ('invite.panel.done' | transloco) : ('payment.form.next' | transloco) }}
+      {{ editing() ? ('invite.panel.done' | t) : ('payment.form.next' | t) }}
     </button>
   </form>
 </app-mobile-shell>

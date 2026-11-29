@@ -6,8 +6,8 @@
     @case ('error') {
       <app-page-state
         state="error"
-        [heading]="'balance.loadFailed' | transloco"
-        [description]="'common.checkConnection' | transloco"
+        [heading]="'balance.loadFailed' | t"
+        [description]="'common.checkConnection' | t"
         (retry)="retry.emit()"
       />
     }
@@ -15,13 +15,13 @@
       @if (!hasActivity()) {
         <app-page-state
           state="empty"
-          [heading]="'balance.empty.title' | transloco"
-          [description]="'balance.empty.description' | transloco"
+          [heading]="'balance.empty.title' | t"
+          [description]="'balance.empty.description' | t"
         />
       } @else {
         <div class="flex flex-col pb-28">
           <section class="flex flex-col">
-            <h2 appMeta class="px-4 pt-6 pb-2">{{ 'group.tabs.balances' | transloco }}</h2>
+            <h2 appMeta class="px-4 pt-6 pb-2">{{ 'group.tabs.balances' | t }}</h2>
             <ul class="flex flex-col divide-y divide-border border-y border-border">
               @for (row of memberLines(); track row.memberId) {
                 <li class="flex min-h-11 items-center gap-3 px-4 py-3" [class.bg-muted]="row.isMe">
@@ -38,10 +38,10 @@
           </section>
 
           @if (repayments().length === 0) {
-            <p appMeta class="px-4 pt-6">{{ 'balance.allSettled' | transloco }}</p>
+            <p appMeta class="px-4 pt-6">{{ 'balance.allSettled' | t }}</p>
           } @else {
             <section class="flex flex-col">
-              <h2 appMeta class="px-4 pt-6 pb-2">{{ 'balance.repayments' | transloco }}</h2>
+              <h2 appMeta class="px-4 pt-6 pb-2">{{ 'balance.repayments' | t }}</h2>
               <ul class="flex flex-col divide-y divide-border border-y border-border">
                 @for (row of repayments(); track $index) {
                   <li [class.text-muted-foreground]="!row.mine">
@@ -71,7 +71,7 @@
                       <app-list-row>
                         <span appListRowTitle>{{ row.label }}</span>
                         @if (row.pending) {
-                          <span appListRowMeta>{{ 'common.saving' | transloco }}</span>
+                          <span appListRowMeta>{{ 'common.saving' | t }}</span>
                         }
                         <app-money-amount
                           appListRowTrailing
@@ -90,7 +90,7 @@
 
           @if (done().length > 0 || doneMore() === 'error') {
             <section class="flex flex-col">
-              <h2 appMeta class="px-4 pt-6 pb-2">{{ 'balance.done' | transloco }}</h2>
+              <h2 appMeta class="px-4 pt-6 pb-2">{{ 'balance.done' | t }}</h2>
               @if (done().length > 0) {
                 <ul class="flex flex-col divide-y divide-border border-y border-border">
                   @for (row of done(); track row.id) {
@@ -158,7 +158,7 @@
     }
   }
 
-  <hlm-sheet-content *brnSheetContent [closeLabel]="'ui.close' | transloco">
+  <hlm-sheet-content *brnSheetContent [closeLabel]="'ui.close' | t">
     @let open = selected();
     @if (open?.kind === 'confirm' && open.row; as row) {
       <div class="flex flex-col items-center gap-2 p-4 pt-8">
@@ -170,7 +170,7 @@
           {{ row.confirmLabel }}
         </button>
         <button hlmBtn size="xl" type="button" variant="ghost" (click)="sheet.close()">
-          {{ 'balance.notYet' | transloco }}
+          {{ 'balance.notYet' | t }}
         </button>
       </div>
     }
@@ -188,10 +188,10 @@
           variant="outline"
           (click)="sheet.close(); undo.emit(row.id)"
         >
-          {{ 'balance.undo' | transloco }}
+          {{ 'balance.undo' | t }}
         </button>
         <button hlmBtn size="xl" type="button" variant="ghost" (click)="sheet.close()">
-          {{ 'balance.keep' | transloco }}
+          {{ 'balance.keep' | t }}
         </button>
       </div>
     }

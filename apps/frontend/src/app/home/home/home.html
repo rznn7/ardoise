@@ -10,7 +10,7 @@
             routerLink="/admin"
             size="icon-lg"
             variant="ghost"
-            [attr.aria-label]="'home.admin' | transloco"
+            [attr.aria-label]="'home.admin' | t"
           >
             <ng-icon hlm name="lucideShield" size="sm" aria-hidden="true" />
           </a>
@@ -21,7 +21,7 @@
           routerLink="/settings"
           size="icon-lg"
           variant="ghost"
-          [attr.aria-label]="'home.settings' | transloco"
+          [attr.aria-label]="'home.settings' | t"
         >
           <ng-icon hlm name="lucideSettings" size="sm" aria-hidden="true" />
         </a>
@@ -35,8 +35,8 @@
       @case ('error') {
         <app-page-state
           state="error"
-          [heading]="'home.loadFailed' | transloco"
-          [description]="'common.checkConnection' | transloco"
+          [heading]="'home.loadFailed' | t"
+          [description]="'common.checkConnection' | t"
           (retry)="retry()"
         />
       }
@@ -44,11 +44,11 @@
         @if (groups().length === 0) {
           <app-page-state
             state="empty"
-            [heading]="'home.empty.title' | transloco"
-            [description]="'home.empty.description' | transloco"
+            [heading]="'home.empty.title' | t"
+            [description]="'home.empty.description' | t"
           >
             <button appPageStateAction hlmBtn hlmSheetTrigger side="bottom" size="xl">
-              {{ 'home.empty.action' | transloco }}
+              {{ 'home.empty.action' | t }}
             </button>
           </app-page-state>
         } @else {
@@ -80,14 +80,14 @@
       hlmSheetTrigger
       side="bottom"
       size="fab"
-      [attr.aria-label]="'group.create.title' | transloco"
+      [attr.aria-label]="'group.create.title' | t"
     >
       <ng-icon hlm name="lucidePlus" size="sm" aria-hidden="true" />
-      <span>{{ 'home.newGroup' | transloco }}</span>
+      <span>{{ 'home.newGroup' | t }}</span>
     </button>
   </app-mobile-shell>
 
-  <hlm-sheet-content *brnSheetContent [closeLabel]="'ui.close' | transloco">
+  <hlm-sheet-content *brnSheetContent [closeLabel]="'ui.close' | t">
     <app-create-group-sheet (created)="refresh()" (closed)="sheet.close()" />
   </hlm-sheet-content>
 </hlm-sheet>

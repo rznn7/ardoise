@@ -8,7 +8,7 @@
         size="icon-lg"
         type="button"
         variant="ghost"
-        [attr.aria-label]="'settings.back' | transloco"
+        [attr.aria-label]="'settings.back' | t"
         (click)="back()"
       >
         <ng-icon hlm name="lucideChevronLeft" size="sm" aria-hidden="true" />
@@ -30,19 +30,19 @@
       @case ('not-found') {
         <app-page-state
           state="empty"
-          [heading]="'payment.details.gone.title' | transloco"
-          [description]="'payment.details.gone.description' | transloco"
+          [heading]="'payment.details.gone.title' | t"
+          [description]="'payment.details.gone.description' | t"
         >
           <a appPageStateAction hlmBtn size="xl" [routerLink]="groupUrl()">
-            {{ 'common.backToGroup' | transloco }}
+            {{ 'common.backToGroup' | t }}
           </a>
         </app-page-state>
       }
       @case ('error') {
         <app-page-state
           state="error"
-          [heading]="'payment.details.loadFailed' | transloco"
-          [description]="'common.checkConnection' | transloco"
+          [heading]="'payment.details.loadFailed' | t"
+          [description]="'common.checkConnection' | t"
           (retry)="retry()"
         />
       }
@@ -60,7 +60,7 @@
 
           <section class="flex flex-col">
             <h2 appMeta class="px-4 pb-2" id="payment-shares">
-              {{ 'payment.details.shares' | transloco }}
+              {{ 'payment.details.shares' | t }}
             </h2>
             <ul
               aria-labelledby="payment-shares"
@@ -96,7 +96,7 @@
               type="button"
               variant="outline"
             >
-              {{ 'payment.details.delete' | transloco }}
+              {{ 'payment.details.delete' | t }}
             </button>
             <button
               hlmBtn
@@ -105,7 +105,7 @@
               [disabled]="pendingUpdate() !== null"
               (click)="edit()"
             >
-              {{ 'payment.details.edit' | transloco }}
+              {{ 'payment.details.edit' | t }}
             </button>
           </div>
         </div>
@@ -113,13 +113,13 @@
     }
   </app-mobile-shell>
 
-  <hlm-sheet-content *brnSheetContent [closeLabel]="'ui.close' | transloco">
+  <hlm-sheet-content *brnSheetContent [closeLabel]="'ui.close' | t">
     @if (details.status === 'loaded') {
       <div hlmSheetHeader>
         <h3 hlmSheetTitle>
-          {{ 'payment.details.confirmDelete' | transloco: { title: details.payment.title } }}
+          {{ 'payment.details.confirmDelete' | t: { title: details.payment.title } }}
         </h3>
-        <p hlmSheetDescription>{{ 'settlement.confirmUndo.description' | transloco }}</p>
+        <p hlmSheetDescription>{{ 'settlement.confirmUndo.description' | t }}</p>
       </div>
       <div class="flex flex-col gap-3 p-4 pb-8">
         <button
@@ -129,10 +129,10 @@
           variant="destructive"
           (click)="sheet.close(); confirmDelete()"
         >
-          {{ 'payment.details.delete' | transloco }}
+          {{ 'payment.details.delete' | t }}
         </button>
         <button hlmBtn size="xl" type="button" variant="outline" (click)="sheet.close()">
-          {{ 'settings.signOut.cancel' | transloco }}
+          {{ 'settings.signOut.cancel' | t }}
         </button>
       </div>
     }

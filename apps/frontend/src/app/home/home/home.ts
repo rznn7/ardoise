@@ -2,7 +2,6 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
 import { type ExpenseGroupSummary } from '@ardoise/shared';
-import { TranslocoPipe } from '@jsverse/transloco';
 import { provideIcons } from '@ng-icons/core';
 import { lucidePlus, lucideSettings, lucideShield } from '@ng-icons/lucide';
 import { BrnSheetImports } from '@spartan-ng/brain/sheet';
@@ -16,6 +15,7 @@ import { BALANCE_COALESCE_MS } from 'src/app/balance/balance-store';
 import { CreateGroupSheet } from 'src/app/expense-group/create-group-sheet/create-group-sheet';
 import { ExpenseGroupApiService } from 'src/app/expense-group/expense-group-api.service';
 import { LastGroupService } from 'src/app/expense-group/last-group.service';
+import { TPipe } from 'src/app/shared/i18n/t.pipe';
 import { RealtimeService } from 'src/app/shared/realtime/realtime.service';
 import { GroupFade } from 'src/app/shared/ui/backdrop/group-fade';
 import { BalanceIndicator } from 'src/app/shared/ui/balance-indicator/balance-indicator';
@@ -30,7 +30,7 @@ type HomeState =
 @Component({
   selector: 'app-home',
   imports: [
-    TranslocoPipe,
+    TPipe,
     MobileShellImports,
     HlmIconImports,
     PageStateImports,
