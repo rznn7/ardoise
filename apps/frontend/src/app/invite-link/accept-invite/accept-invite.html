@@ -1,132 +1,134 @@
-<ng-container *transloco="let t">
-  <app-mobile-shell bleed>
-    <app-hero-screen palette="violet" shape="converge">
-      @let currentState = state();
-      @let currentGroupName = groupName();
+<app-mobile-shell bleed>
+  <app-hero-screen palette="violet" shape="converge">
+    @let currentState = state();
+    @let currentGroupName = groupName();
 
-      @switch (currentState) {
-        @case ('loading') {
-          <div class="flex justify-center py-10">
-            <hlm-spinner [aria-label]="t('ui.loading')" />
-          </div>
-        }
+    @switch (currentState) {
+      @case ('loading') {
+        <div class="flex justify-center py-10">
+          <hlm-spinner [aria-label]="'ui.loading' | transloco" />
+        </div>
+      }
 
-        @case ('invalid') {
-          <div class="flex flex-col gap-3">
-            <ng-icon hlm size="lg" name="lucideTriangleAlert" />
-            <h1 appTitle>{{ t('invite.accept.invalid.title') }}</h1>
-            <p appBody>{{ t('invite.accept.invalid.description') }}</p>
-          </div>
-        }
+      @case ('invalid') {
+        <div class="flex flex-col gap-3">
+          <ng-icon hlm size="lg" name="lucideTriangleAlert" />
+          <h1 appTitle>{{ 'invite.accept.invalid.title' | transloco }}</h1>
+          <p appBody>{{ 'invite.accept.invalid.description' | transloco }}</p>
+        </div>
+      }
 
-        @case ('couldNotLoad') {
-          <div class="flex flex-col gap-2">
-            <h1 appTitle>{{ t('invite.accept.loadFailed') }}</h1>
-            <p appBody>{{ t('common.checkConnection') }}</p>
-          </div>
-          <button hlmBtn variant="inverted-outline" size="xl" (click)="loadPreview()">
-            <ng-icon hlm size="sm" name="lucideRefreshCw" aria-hidden="true" />
-            <span>{{ t('common.retry') }}</span>
-          </button>
-        }
+      @case ('couldNotLoad') {
+        <div class="flex flex-col gap-2">
+          <h1 appTitle>{{ 'invite.accept.loadFailed' | transloco }}</h1>
+          <p appBody>{{ 'common.checkConnection' | transloco }}</p>
+        </div>
+        <button hlmBtn variant="inverted-outline" size="xl" (click)="loadPreview()">
+          <ng-icon hlm size="sm" name="lucideRefreshCw" aria-hidden="true" />
+          <span>{{ 'common.retry' | transloco }}</span>
+        </button>
+      }
 
-        @default {
-          @if (currentGroupName) {
-            @switch (currentState) {
-              @case ('loggedIn') {
-                <div class="flex flex-col gap-2">
-                  <p appEyebrow>{{ t('invite.accept.invitedTo') }}</p>
-                  <h1 appFigure>{{ currentGroupName }}</h1>
-                </div>
-                <button hlmBtn variant="inverted" size="xl" (click)="joinLoggedIn()">
-                  {{ t('invite.accept.join', { group: currentGroupName }) }}
-                </button>
-              }
+      @default {
+        @if (currentGroupName) {
+          @switch (currentState) {
+            @case ('loggedIn') {
+              <div class="flex flex-col gap-2">
+                <p appEyebrow>{{ 'invite.accept.invitedTo' | transloco }}</p>
+                <h1 appFigure>{{ currentGroupName }}</h1>
+              </div>
+              <button hlmBtn variant="inverted" size="xl" (click)="joinLoggedIn()">
+                {{ 'invite.accept.join' | transloco: { group: currentGroupName } }}
+              </button>
+            }
 
-              @case ('loggedOut') {
-                <div class="flex flex-col gap-2">
-                  <p appEyebrow>{{ t('invite.accept.invitedTo') }}</p>
-                  <h1 appFigure>{{ currentGroupName }}</h1>
-                </div>
-                @if (naming()) {
-                  <form
-                    class="flex flex-col gap-3"
-                    (submit)="registerThenJoin($event, joinName.value)"
-                  >
-                    <div class="flex flex-col gap-2">
-                      <label appBody for="join-name">{{ t('settings.yourName') }}</label>
-                      <input
-                        #joinName
-                        autocomplete="name"
-                        class="h-11"
-                        enterkeyhint="go"
-                        hlmInput
-                        id="join-name"
-                        [placeholder]="t('invite.accept.optional')"
-                        [maxLength]="nameMaxLength"
-                      />
-                      <p appBody>{{ t('invite.accept.nameHint') }}</p>
-                    </div>
-                    <button hlmBtn variant="inverted" size="xl" type="submit">
-                      <ng-icon hlm size="sm" name="lucideKeyRound" aria-hidden="true" />
-                      <span>{{ t('invite.accept.createPasskey') }}</span>
-                    </button>
-                    <button
-                      hlmBtn
-                      variant="inverted-outline"
-                      size="xl"
-                      type="button"
-                      (click)="setNaming(false)"
-                    >
-                      {{ t('settings.back') }}
-                    </button>
-                  </form>
-                } @else {
-                  <div class="flex flex-col gap-3">
-                    <button hlmBtn variant="inverted" size="xl" (click)="loginThenJoin()">
-                      <ng-icon hlm size="sm" name="lucideKeyRound" aria-hidden="true" />
-                      <span>{{ t('invite.accept.loginToJoin', { group: currentGroupName }) }}</span>
-                    </button>
-                    <button
-                      #joinButton
-                      hlmBtn
-                      variant="inverted-outline"
-                      size="xl"
-                      (click)="setNaming(true)"
-                    >
-                      {{ t('invite.accept.newHere') }}
-                    </button>
+            @case ('loggedOut') {
+              <div class="flex flex-col gap-2">
+                <p appEyebrow>{{ 'invite.accept.invitedTo' | transloco }}</p>
+                <h1 appFigure>{{ currentGroupName }}</h1>
+              </div>
+              @if (naming()) {
+                <form
+                  class="flex flex-col gap-3"
+                  (submit)="registerThenJoin($event, joinName.value)"
+                >
+                  <div class="flex flex-col gap-2">
+                    <label appBody for="join-name">{{ 'settings.yourName' | transloco }}</label>
+                    <input
+                      #joinName
+                      autocomplete="name"
+                      class="h-11"
+                      enterkeyhint="go"
+                      hlmInput
+                      id="join-name"
+                      [placeholder]="'invite.accept.optional' | transloco"
+                      [maxLength]="nameMaxLength"
+                    />
+                    <p appBody>{{ 'invite.accept.nameHint' | transloco }}</p>
                   </div>
-                }
-              }
-
-              @case ('success') {
+                  <button hlmBtn variant="inverted" size="xl" type="submit">
+                    <ng-icon hlm size="sm" name="lucideKeyRound" aria-hidden="true" />
+                    <span>{{ 'invite.accept.createPasskey' | transloco }}</span>
+                  </button>
+                  <button
+                    hlmBtn
+                    variant="inverted-outline"
+                    size="xl"
+                    type="button"
+                    (click)="setNaming(false)"
+                  >
+                    {{ 'settings.back' | transloco }}
+                  </button>
+                </form>
+              } @else {
                 <div class="flex flex-col gap-3">
-                  <ng-icon hlm size="lg" name="lucideCircleCheck" />
-                  <h1 appTitle>{{ t('invite.accept.success', { group: currentGroupName }) }}</h1>
+                  <button hlmBtn variant="inverted" size="xl" (click)="loginThenJoin()">
+                    <ng-icon hlm size="sm" name="lucideKeyRound" aria-hidden="true" />
+                    <span>{{
+                      'invite.accept.loginToJoin' | transloco: { group: currentGroupName }
+                    }}</span>
+                  </button>
+                  <button
+                    #joinButton
+                    hlmBtn
+                    variant="inverted-outline"
+                    size="xl"
+                    (click)="setNaming(true)"
+                  >
+                    {{ 'invite.accept.newHere' | transloco }}
+                  </button>
                 </div>
               }
+            }
 
-              @case ('error') {
-                <p appBody role="alert">
-                  {{ t('invite.accept.failed', { group: currentGroupName }) }}
-                </p>
-                <button hlmBtn variant="inverted-outline" size="xl" (click)="joinLoggedIn()">
-                  <ng-icon hlm size="sm" name="lucideRefreshCw" aria-hidden="true" />
-                  <span>{{ t('common.retry') }}</span>
-                </button>
-              }
+            @case ('success') {
+              <div class="flex flex-col gap-3">
+                <ng-icon hlm size="lg" name="lucideCircleCheck" />
+                <h1 appTitle>
+                  {{ 'invite.accept.success' | transloco: { group: currentGroupName } }}
+                </h1>
+              </div>
+            }
 
-              @case ('cancelled') {
-                <p appBody>{{ t('invite.accept.joining', { group: currentGroupName }) }}</p>
-                <button hlmBtn variant="inverted-outline" size="xl" (click)="loginThenJoin()">
-                  {{ t('invite.accept.cancelled') }}
-                </button>
-              }
+            @case ('error') {
+              <p appBody role="alert">
+                {{ 'invite.accept.failed' | transloco: { group: currentGroupName } }}
+              </p>
+              <button hlmBtn variant="inverted-outline" size="xl" (click)="joinLoggedIn()">
+                <ng-icon hlm size="sm" name="lucideRefreshCw" aria-hidden="true" />
+                <span>{{ 'common.retry' | transloco }}</span>
+              </button>
+            }
+
+            @case ('cancelled') {
+              <p appBody>{{ 'invite.accept.joining' | transloco: { group: currentGroupName } }}</p>
+              <button hlmBtn variant="inverted-outline" size="xl" (click)="loginThenJoin()">
+                {{ 'invite.accept.cancelled' | transloco }}
+              </button>
             }
           }
         }
       }
-    </app-hero-screen>
-  </app-mobile-shell>
-</ng-container>
+    }
+  </app-hero-screen>
+</app-mobile-shell>

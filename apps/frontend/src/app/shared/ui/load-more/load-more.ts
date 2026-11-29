@@ -9,7 +9,7 @@ import {
   output,
   viewChild,
 } from '@angular/core';
-import { TranslocoDirective } from '@jsverse/transloco';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmSpinnerImports } from '@spartan-ng/helm/spinner';
 import { type More } from 'src/app/shared/paged-list';
@@ -18,33 +18,31 @@ import { AppTextImports } from 'src/app/shared/ui/text/text';
 @Component({
   selector: 'app-load-more',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TranslocoDirective, HlmButtonImports, HlmSpinnerImports, AppTextImports],
+  imports: [TranslocoPipe, HlmButtonImports, HlmSpinnerImports, AppTextImports],
   host: { class: 'flex flex-col' },
   template: `
-    <ng-container *transloco="let t">
-      @switch (state()) {
-        @case ('idle') {
-          <div #sentinel class="h-px"></div>
-        }
-        @case ('loading') {
-          <div
-            role="status"
-            class="flex justify-center py-6"
-            [attr.aria-label]="t('ui.loadingMore')"
-          >
-            <hlm-spinner aria-hidden="true" />
-          </div>
-        }
-        @case ('error') {
-          <div class="flex items-center justify-between gap-3 px-4 py-3">
-            <p appError>{{ t('ui.loadMoreFailed') }}</p>
-            <button hlmBtn variant="ghost" size="sm" type="button" (click)="retry.emit()">
-              {{ t('common.retry') }}
-            </button>
-          </div>
-        }
+    @switch (state()) {
+      @case ('idle') {
+        <div #sentinel class="h-px"></div>
       }
-    </ng-container>
+      @case ('loading') {
+        <div
+          role="status"
+          class="flex justify-center py-6"
+          [attr.aria-label]="'ui.loadingMore' | transloco"
+        >
+          <hlm-spinner aria-hidden="true" />
+        </div>
+      }
+      @case ('error') {
+        <div class="flex items-center justify-between gap-3 px-4 py-3">
+          <p appError>{{ 'ui.loadMoreFailed' | transloco }}</p>
+          <button hlmBtn variant="ghost" size="sm" type="button" (click)="retry.emit()">
+            {{ 'common.retry' | transloco }}
+          </button>
+        </div>
+      }
+    }
   `,
 })
 export class LoadMore {

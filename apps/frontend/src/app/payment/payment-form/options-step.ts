@@ -2,7 +2,7 @@ import { Location, NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { type GroupMember, type SplitType } from '@ardoise/shared';
-import { TranslocoDirective } from '@jsverse/transloco';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { provideIcons } from '@ng-icons/core';
 import { lucideChevronLeft } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
@@ -42,7 +42,7 @@ const withTextOf = (
 @Component({
   selector: 'app-options-step',
   imports: [
-    TranslocoDirective,
+    TranslocoPipe,
     NgTemplateOutlet,
     MobileShellImports,
     GroupChip,

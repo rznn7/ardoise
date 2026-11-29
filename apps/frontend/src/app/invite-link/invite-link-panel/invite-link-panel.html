@@ -1,37 +1,35 @@
-<ng-container *transloco="let t">
-  @let panel = state();
-  @if (panel.status === 'error') {
-    <p appError>{{ t('invite.panel.failed') }}</p>
-    <button hlmBtn size="xl" type="button" variant="outline" (click)="createLink()">
-      {{ t('invite.panel.retry') }}
-    </button>
-  } @else {
-    @let url = panel.status === 'ready' ? panel.url : '';
-    <div hlmField>
-      <label hlmFieldLabel for="invite-link">{{ t('invite.panel.label') }}</label>
-      <input hlmInput id="invite-link" readonly [value]="url" />
-    </div>
-    <button hlmBtn size="xl" type="button" [disabled]="!url" (click)="copyLink(url)">
-      <ng-icon hlm size="sm" [name]="copied() ? 'lucideCheck' : 'lucideCopy'" />
-      <span [attr.role]="copied() ? 'status' : null">{{
-        copied() ? t('invite.panel.copied') : t('invite.panel.copy')
-      }}</span>
-    </button>
-    <button
-      hlmBtn
-      size="xl"
-      type="button"
-      variant="outline"
-      [disabled]="!url"
-      (click)="shareLink(url)"
-    >
-      {{ t('invite.panel.share') }}
-    </button>
-    @if (sharedViaCopy()) {
-      <p appMeta role="status" aria-live="polite">{{ t('invite.panel.sharedViaCopy') }}</p>
-    }
-    <button hlmBtn size="xl" type="button" variant="ghost" (click)="done.emit()">
-      {{ t('invite.panel.done') }}
-    </button>
+@let panel = state();
+@if (panel.status === 'error') {
+  <p appError>{{ 'invite.panel.failed' | transloco }}</p>
+  <button hlmBtn size="xl" type="button" variant="outline" (click)="createLink()">
+    {{ 'invite.panel.retry' | transloco }}
+  </button>
+} @else {
+  @let url = panel.status === 'ready' ? panel.url : '';
+  <div hlmField>
+    <label hlmFieldLabel for="invite-link">{{ 'invite.panel.label' | transloco }}</label>
+    <input hlmInput id="invite-link" readonly [value]="url" />
+  </div>
+  <button hlmBtn size="xl" type="button" [disabled]="!url" (click)="copyLink(url)">
+    <ng-icon hlm size="sm" [name]="copied() ? 'lucideCheck' : 'lucideCopy'" />
+    <span [attr.role]="copied() ? 'status' : null">{{
+      copied() ? ('invite.panel.copied' | transloco) : ('invite.panel.copy' | transloco)
+    }}</span>
+  </button>
+  <button
+    hlmBtn
+    size="xl"
+    type="button"
+    variant="outline"
+    [disabled]="!url"
+    (click)="shareLink(url)"
+  >
+    {{ 'invite.panel.share' | transloco }}
+  </button>
+  @if (sharedViaCopy()) {
+    <p appMeta role="status" aria-live="polite">{{ 'invite.panel.sharedViaCopy' | transloco }}</p>
   }
-</ng-container>
+  <button hlmBtn size="xl" type="button" variant="ghost" (click)="done.emit()">
+    {{ 'invite.panel.done' | transloco }}
+  </button>
+}

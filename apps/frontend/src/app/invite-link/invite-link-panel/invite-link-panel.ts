@@ -1,5 +1,5 @@
 import { Component, inject, input, type OnInit, output, signal } from '@angular/core';
-import { TranslocoDirective } from '@jsverse/transloco';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { provideIcons } from '@ng-icons/core';
 import { lucideCheck, lucideCopy } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
@@ -18,7 +18,7 @@ const INVITE_EXPIRY_MS = 24 * 60 * 60 * 1000;
 @Component({
   selector: 'app-invite-link-panel',
   imports: [
-    TranslocoDirective,
+    TranslocoPipe,
     HlmButtonImports,
     HlmIconImports,
     HlmFieldImports,

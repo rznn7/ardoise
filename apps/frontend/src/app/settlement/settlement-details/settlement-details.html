@@ -1,106 +1,104 @@
-<ng-container *transloco="let t">
-  @let details = state();
-  <hlm-sheet #sheet="hlmSheet">
-    <app-mobile-shell>
-      <div appShellHeader class="flex items-center gap-3 bg-background px-4 py-2">
-        <button
-          class="size-11 shrink-0 rounded-full"
-          hlmBtn
-          size="icon-lg"
-          type="button"
-          variant="ghost"
-          [attr.aria-label]="t('settings.back')"
-          (click)="back()"
-        >
-          <ng-icon hlm name="lucideChevronLeft" size="sm" aria-hidden="true" />
-        </button>
-        @if (details.status === 'loaded') {
-          <app-group-chip [groupId]="details.group.id" [name]="details.group.name" />
-        }
-      </div>
-
-      @switch (details.status) {
-        @case ('loading') {
-          <div
-            class="flex flex-col gap-2 px-4 pt-4 pb-6"
-            role="status"
-            [attr.aria-label]="t('ui.loading')"
-          >
-            <hlm-skeleton class="h-10 w-2/5" />
-            <hlm-skeleton class="h-6 w-3/5" />
-            <hlm-skeleton class="h-3.5 w-2/5" />
-          </div>
-        }
-        @case ('not-found') {
-          <app-page-state
-            state="empty"
-            [heading]="t('settlement.undone.title')"
-            [description]="t('settlement.undone.description')"
-          >
-            <a appPageStateAction hlmBtn size="xl" [routerLink]="groupUrl()">
-              {{ t('common.backToGroup') }}
-            </a>
-          </app-page-state>
-        }
-        @case ('error') {
-          <app-page-state
-            state="error"
-            [heading]="t('settlement.loadFailed')"
-            [description]="t('common.checkConnection')"
-            (retry)="retry()"
-          />
-        }
-        @case ('loaded') {
-          <div class="flex min-h-full flex-col">
-            <div class="flex flex-col gap-1 px-4 pt-4 pb-6">
-              <app-money-amount
-                appFigure
-                [cents]="details.settlement.amount"
-                [currency]="details.group.currencyCode"
-              />
-              <h1 appTitle>{{ label() }}</h1>
-              <p appMeta>{{ t('group.feed.repayment') }} · {{ date() }}</p>
-            </div>
-
-            @if (canUndo()) {
-              <div class="sticky bottom-0 mt-auto bg-background px-4 pt-3 pb-4">
-                <button
-                  class="w-full text-destructive"
-                  hlmBtn
-                  hlmSheetTrigger
-                  side="bottom"
-                  size="xl"
-                  type="button"
-                  variant="outline"
-                >
-                  {{ t('balance.undo') }}
-                </button>
-              </div>
-            }
-          </div>
-        }
+@let details = state();
+<hlm-sheet #sheet="hlmSheet">
+  <app-mobile-shell>
+    <div appShellHeader class="flex items-center gap-3 bg-background px-4 py-2">
+      <button
+        class="size-11 shrink-0 rounded-full"
+        hlmBtn
+        size="icon-lg"
+        type="button"
+        variant="ghost"
+        [attr.aria-label]="'settings.back' | transloco"
+        (click)="back()"
+      >
+        <ng-icon hlm name="lucideChevronLeft" size="sm" aria-hidden="true" />
+      </button>
+      @if (details.status === 'loaded') {
+        <app-group-chip [groupId]="details.group.id" [name]="details.group.name" />
       }
-    </app-mobile-shell>
+    </div>
 
-    <hlm-sheet-content *brnSheetContent [closeLabel]="t('ui.close')">
-      <div hlmSheetHeader>
-        <h3 hlmSheetTitle>{{ t('settlement.confirmUndo.title') }}</h3>
-        <p hlmSheetDescription>{{ t('settlement.confirmUndo.description') }}</p>
-      </div>
-      <div class="flex flex-col gap-3 p-4 pb-8">
-        <button
-          hlmBtn
-          size="xl"
-          type="button"
-          variant="destructive"
-          (click)="sheet.close(); confirmUndo()"
+    @switch (details.status) {
+      @case ('loading') {
+        <div
+          class="flex flex-col gap-2 px-4 pt-4 pb-6"
+          role="status"
+          [attr.aria-label]="'ui.loading' | transloco"
         >
-          {{ t('balance.undo') }}
-        </button>
-        <button hlmBtn size="xl" type="button" variant="outline" (click)="sheet.close()">
-          {{ t('settings.signOut.cancel') }}
-        </button>
-      </div>
-    </hlm-sheet-content>
-  </hlm-sheet>
-</ng-container>
+          <hlm-skeleton class="h-10 w-2/5" />
+          <hlm-skeleton class="h-6 w-3/5" />
+          <hlm-skeleton class="h-3.5 w-2/5" />
+        </div>
+      }
+      @case ('not-found') {
+        <app-page-state
+          state="empty"
+          [heading]="'settlement.undone.title' | transloco"
+          [description]="'settlement.undone.description' | transloco"
+        >
+          <a appPageStateAction hlmBtn size="xl" [routerLink]="groupUrl()">
+            {{ 'common.backToGroup' | transloco }}
+          </a>
+        </app-page-state>
+      }
+      @case ('error') {
+        <app-page-state
+          state="error"
+          [heading]="'settlement.loadFailed' | transloco"
+          [description]="'common.checkConnection' | transloco"
+          (retry)="retry()"
+        />
+      }
+      @case ('loaded') {
+        <div class="flex min-h-full flex-col">
+          <div class="flex flex-col gap-1 px-4 pt-4 pb-6">
+            <app-money-amount
+              appFigure
+              [cents]="details.settlement.amount"
+              [currency]="details.group.currencyCode"
+            />
+            <h1 appTitle>{{ label() }}</h1>
+            <p appMeta>{{ 'group.feed.repayment' | transloco }} · {{ date() }}</p>
+          </div>
+
+          @if (canUndo()) {
+            <div class="sticky bottom-0 mt-auto bg-background px-4 pt-3 pb-4">
+              <button
+                class="w-full text-destructive"
+                hlmBtn
+                hlmSheetTrigger
+                side="bottom"
+                size="xl"
+                type="button"
+                variant="outline"
+              >
+                {{ 'balance.undo' | transloco }}
+              </button>
+            </div>
+          }
+        </div>
+      }
+    }
+  </app-mobile-shell>
+
+  <hlm-sheet-content *brnSheetContent [closeLabel]="'ui.close' | transloco">
+    <div hlmSheetHeader>
+      <h3 hlmSheetTitle>{{ 'settlement.confirmUndo.title' | transloco }}</h3>
+      <p hlmSheetDescription>{{ 'settlement.confirmUndo.description' | transloco }}</p>
+    </div>
+    <div class="flex flex-col gap-3 p-4 pb-8">
+      <button
+        hlmBtn
+        size="xl"
+        type="button"
+        variant="destructive"
+        (click)="sheet.close(); confirmUndo()"
+      >
+        {{ 'balance.undo' | transloco }}
+      </button>
+      <button hlmBtn size="xl" type="button" variant="outline" (click)="sheet.close()">
+        {{ 'settings.signOut.cancel' | transloco }}
+      </button>
+    </div>
+  </hlm-sheet-content>
+</hlm-sheet>

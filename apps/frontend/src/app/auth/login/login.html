@@ -1,24 +1,22 @@
-<ng-container *transloco="let t">
-  @let currentState = state();
+@let currentState = state();
 
-  @switch (currentState.state) {
-    @case ('idle') {
-      <button hlmBtn class="w-full" variant="inverted" size="xl" (click)="login()">
-        <ng-icon name="lucideKeyRound" />
-        <span>{{ t('auth.login.action') }}</span>
-      </button>
-    }
-    @case ('loading') {
-      <button hlmBtn class="w-full" variant="inverted" size="xl" [disabled]="true">
-        <hlm-spinner [aria-label]="t('ui.loading')" />
-        <span>{{ t('auth.login.busy') }}</span>
-      </button>
-    }
-    @case ('error') {
-      <button hlmBtn class="w-full" variant="inverted" size="xl" (click)="login()">
-        <ng-icon name="lucideRefreshCw" data-icon="inline-end" />
-        <span>{{ t('auth.login.retry') }}</span>
-      </button>
-    }
+@switch (currentState.state) {
+  @case ('idle') {
+    <button hlmBtn class="w-full" variant="inverted" size="xl" (click)="login()">
+      <ng-icon name="lucideKeyRound" />
+      <span>{{ 'auth.login.action' | transloco }}</span>
+    </button>
   }
-</ng-container>
+  @case ('loading') {
+    <button hlmBtn class="w-full" variant="inverted" size="xl" [disabled]="true">
+      <hlm-spinner [aria-label]="'ui.loading' | transloco" />
+      <span>{{ 'auth.login.busy' | transloco }}</span>
+    </button>
+  }
+  @case ('error') {
+    <button hlmBtn class="w-full" variant="inverted" size="xl" (click)="login()">
+      <ng-icon name="lucideRefreshCw" data-icon="inline-end" />
+      <span>{{ 'auth.login.retry' | transloco }}</span>
+    </button>
+  }
+}

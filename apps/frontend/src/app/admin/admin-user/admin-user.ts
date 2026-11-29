@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { type AdminUser } from '@ardoise/shared';
-import { TranslocoDirective } from '@jsverse/transloco';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { provideIcons } from '@ng-icons/core';
 import { lucideChevronLeft } from '@ng-icons/lucide';
 import { BrnSheetImports } from '@spartan-ng/brain/sheet';
@@ -40,7 +40,7 @@ type AdminSession = AdminUser['sessions'][number];
 @Component({
   selector: 'app-admin-user',
   imports: [
-    TranslocoDirective,
+    TranslocoPipe,
     RouterLink,
     MobileShellImports,
     ListRowImports,

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { USER_NAME_MAX_LENGTH } from '@ardoise/shared';
-import { TranslocoDirective } from '@jsverse/transloco';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { provideIcons } from '@ng-icons/core';
 import { lucideChevronLeft, lucideChevronRight } from '@ng-icons/lucide';
 import { BrnSheetImports } from '@spartan-ng/brain/sheet';
@@ -29,7 +29,7 @@ type RequestState = 'idle' | 'busy' | 'failed';
   selector: 'app-settings',
   templateUrl: './settings.html',
   imports: [
-    TranslocoDirective,
+    TranslocoPipe,
     MobileShellImports,
     AppTextImports,
     ListRowImports,

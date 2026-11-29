@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { TranslocoDirective } from '@jsverse/transloco';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { provideIcons } from '@ng-icons/core';
 import { lucideKeyRound, lucideRefreshCw } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
@@ -12,7 +12,7 @@ type LoginState = { state: 'idle' } | { state: 'loading' } | { state: 'error' };
 
 @Component({
   selector: 'app-login',
-  imports: [TranslocoDirective, HlmButtonImports, HlmSpinnerImports, HlmIconImports],
+  imports: [TranslocoPipe, HlmButtonImports, HlmSpinnerImports, HlmIconImports],
   templateUrl: './login.html',
   providers: [provideIcons({ lucideRefreshCw, lucideKeyRound })],
 })

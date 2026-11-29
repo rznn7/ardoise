@@ -7,7 +7,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { TranslocoDirective } from '@jsverse/transloco';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { provideIcons } from '@ng-icons/core';
 import { lucideChevronLeft, lucideX } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
@@ -32,7 +32,7 @@ const editedText = (event: Event, value: string, previous: string): string => {
 @Component({
   selector: 'app-amount-step',
   imports: [
-    TranslocoDirective,
+    TranslocoPipe,
     MobileShellImports,
     GroupChip,
     FigureInput,

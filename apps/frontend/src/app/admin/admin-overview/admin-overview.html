@@ -1,125 +1,123 @@
-<ng-container *transloco="let t">
-  @let current = state();
-  <app-mobile-shell>
-    <div appShellHeader class="flex items-center bg-background px-4 py-2">
-      <button
-        class="size-11 shrink-0 rounded-full"
-        hlmBtn
-        size="icon-lg"
-        type="button"
-        variant="ghost"
-        [attr.aria-label]="t('settings.back')"
-        (click)="goBack('/home')"
-      >
-        <ng-icon hlm name="lucideChevronLeft" size="sm" aria-hidden="true" />
-      </button>
-    </div>
+@let current = state();
+<app-mobile-shell>
+  <div appShellHeader class="flex items-center bg-background px-4 py-2">
+    <button
+      class="size-11 shrink-0 rounded-full"
+      hlmBtn
+      size="icon-lg"
+      type="button"
+      variant="ghost"
+      [attr.aria-label]="'settings.back' | transloco"
+      (click)="goBack('/home')"
+    >
+      <ng-icon hlm name="lucideChevronLeft" size="sm" aria-hidden="true" />
+    </button>
+  </div>
 
-    <div class="flex flex-col gap-1 px-4 pt-2 pb-4">
-      <h1 appFigure>{{ t('admin.title') }}</h1>
-      <p appMeta>{{ t('admin.instance', { host }) }}</p>
-    </div>
+  <div class="flex flex-col gap-1 px-4 pt-2 pb-4">
+    <h1 appFigure>{{ 'admin.title' | transloco }}</h1>
+    <p appMeta>{{ 'admin.instance' | transloco: { host } }}</p>
+  </div>
 
-    @switch (current.status) {
-      @case ('loading') {
-        <app-page-state state="loading" />
-      }
-      @case ('error') {
-        <app-page-state
-          state="error"
-          [heading]="t('admin.overview.loadFailed')"
-          [description]="t('common.checkConnection')"
-          (retry)="load()"
-        />
-      }
-      @case ('loaded') {
-        @let overview = current.overview;
-        <dl class="grid grid-cols-3 gap-2 px-4 pb-4">
-          <div class="flex flex-col gap-1 rounded-lg border border-border p-3">
-            <dt appEyebrow class="order-2">{{ t('admin.users') }}</dt>
-            <dd appTitle class="order-1">{{ overview.counts.users }}</dd>
-          </div>
-          <div class="flex flex-col gap-1 rounded-lg border border-border p-3">
-            <dt appEyebrow class="order-2">{{ t('admin.groups') }}</dt>
-            <dd appTitle class="order-1">{{ overview.counts.groups }}</dd>
-          </div>
-          <div class="flex flex-col gap-1 rounded-lg border border-border p-3">
-            <dt appEyebrow class="order-2">{{ t('group.tabs.payments') }}</dt>
-            <dd appTitle class="order-1">{{ overview.counts.payments }}</dd>
-          </div>
-        </dl>
-
-        <div class="px-4 pb-2">
-          <div
-            class="w-full"
-            hlmToggleGroup
-            type="single"
-            variant="outline"
-            [attr.aria-label]="t('group.view')"
-            [nullable]="false"
-            [value]="tab()"
-            (valueChange)="selectTab($event)"
-          >
-            <button class="h-11 flex-1" hlmToggleGroupItem value="users">
-              {{ t('admin.users') }}
-            </button>
-            <button class="h-11 flex-1" hlmToggleGroupItem value="groups">
-              {{ t('admin.groups') }}
-            </button>
-          </div>
-        </div>
-
-        <div class="pb-28">
-          <ul class="flex flex-col divide-y divide-border border-y border-border">
-            @if (tab() === 'users') {
-              @for (user of overview.users; track user.id) {
-                <li>
-                  <a class="block" [routerLink]="['users', user.id]">
-                    <app-list-row>
-                      <span appListRowTitle class="flex items-center gap-2">
-                        {{ user.name }}
-                        @if (user.role === 'admin') {
-                          <span appMeta class="rounded-sm border border-border px-1">{{
-                            t('admin.badge')
-                          }}</span>
-                        }
-                      </span>
-                      <span appListRowMeta>{{ userMeta(user) }}</span>
-                      <ng-icon
-                        appListRowTrailing
-                        class="text-muted-foreground"
-                        hlm
-                        name="lucideChevronRight"
-                        size="sm"
-                        aria-hidden="true"
-                      />
-                    </app-list-row>
-                  </a>
-                </li>
-              }
-            } @else {
-              @for (group of overview.groups; track group.id) {
-                <li>
-                  <a class="block" [routerLink]="['groups', group.id]">
-                    <app-list-row>
-                      <span appListRowTitle>{{ group.name }}</span>
-                      <span appListRowMeta>{{ groupMeta(group) }}</span>
-                      <ng-icon
-                        appListRowTrailing
-                        class="text-muted-foreground"
-                        hlm
-                        name="lucideChevronRight"
-                        size="sm"
-                        aria-hidden="true"
-                      />
-                    </app-list-row>
-                  </a>
-                </li>
-              }
-            }
-          </ul>
-        </div>
-      }
+  @switch (current.status) {
+    @case ('loading') {
+      <app-page-state state="loading" />
     }
-  </app-mobile-shell>
-</ng-container>
+    @case ('error') {
+      <app-page-state
+        state="error"
+        [heading]="'admin.overview.loadFailed' | transloco"
+        [description]="'common.checkConnection' | transloco"
+        (retry)="load()"
+      />
+    }
+    @case ('loaded') {
+      @let overview = current.overview;
+      <dl class="grid grid-cols-3 gap-2 px-4 pb-4">
+        <div class="flex flex-col gap-1 rounded-lg border border-border p-3">
+          <dt appEyebrow class="order-2">{{ 'admin.users' | transloco }}</dt>
+          <dd appTitle class="order-1">{{ overview.counts.users }}</dd>
+        </div>
+        <div class="flex flex-col gap-1 rounded-lg border border-border p-3">
+          <dt appEyebrow class="order-2">{{ 'admin.groups' | transloco }}</dt>
+          <dd appTitle class="order-1">{{ overview.counts.groups }}</dd>
+        </div>
+        <div class="flex flex-col gap-1 rounded-lg border border-border p-3">
+          <dt appEyebrow class="order-2">{{ 'group.tabs.payments' | transloco }}</dt>
+          <dd appTitle class="order-1">{{ overview.counts.payments }}</dd>
+        </div>
+      </dl>
+
+      <div class="px-4 pb-2">
+        <div
+          class="w-full"
+          hlmToggleGroup
+          type="single"
+          variant="outline"
+          [attr.aria-label]="'group.view' | transloco"
+          [nullable]="false"
+          [value]="tab()"
+          (valueChange)="selectTab($event)"
+        >
+          <button class="h-11 flex-1" hlmToggleGroupItem value="users">
+            {{ 'admin.users' | transloco }}
+          </button>
+          <button class="h-11 flex-1" hlmToggleGroupItem value="groups">
+            {{ 'admin.groups' | transloco }}
+          </button>
+        </div>
+      </div>
+
+      <div class="pb-28">
+        <ul class="flex flex-col divide-y divide-border border-y border-border">
+          @if (tab() === 'users') {
+            @for (user of overview.users; track user.id) {
+              <li>
+                <a class="block" [routerLink]="['users', user.id]">
+                  <app-list-row>
+                    <span appListRowTitle class="flex items-center gap-2">
+                      {{ user.name }}
+                      @if (user.role === 'admin') {
+                        <span appMeta class="rounded-sm border border-border px-1">{{
+                          'admin.badge' | transloco
+                        }}</span>
+                      }
+                    </span>
+                    <span appListRowMeta>{{ userMeta(user) }}</span>
+                    <ng-icon
+                      appListRowTrailing
+                      class="text-muted-foreground"
+                      hlm
+                      name="lucideChevronRight"
+                      size="sm"
+                      aria-hidden="true"
+                    />
+                  </app-list-row>
+                </a>
+              </li>
+            }
+          } @else {
+            @for (group of overview.groups; track group.id) {
+              <li>
+                <a class="block" [routerLink]="['groups', group.id]">
+                  <app-list-row>
+                    <span appListRowTitle>{{ group.name }}</span>
+                    <span appListRowMeta>{{ groupMeta(group) }}</span>
+                    <ng-icon
+                      appListRowTrailing
+                      class="text-muted-foreground"
+                      hlm
+                      name="lucideChevronRight"
+                      size="sm"
+                      aria-hidden="true"
+                    />
+                  </app-list-row>
+                </a>
+              </li>
+            }
+          }
+        </ul>
+      </div>
+    }
+  }
+</app-mobile-shell>

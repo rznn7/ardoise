@@ -20,7 +20,7 @@ import {
   type PaymentResponse,
   type UpdatePaymentBody,
 } from '@ardoise/shared';
-import { TranslocoDirective } from '@jsverse/transloco';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { provideIcons } from '@ng-icons/core';
 import { lucideChevronLeft } from '@ng-icons/lucide';
 import { BrnSheetImports } from '@spartan-ng/brain/sheet';
@@ -108,7 +108,7 @@ const isNotAccessible = (error: unknown): boolean =>
 @Component({
   selector: 'app-payment-details',
   imports: [
-    TranslocoDirective,
+    TranslocoPipe,
     RouterLink,
     MobileShellImports,
     GroupChip,

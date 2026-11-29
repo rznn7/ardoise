@@ -1,98 +1,93 @@
-<ng-container *transloco="let t">
-  <hlm-sheet #sheet="hlmSheet">
-    <app-mobile-shell>
-      <div appShellHeader class="flex items-center justify-between bg-background px-4 pt-4 pb-3">
-        <h1 appTitle>ardoise</h1>
-        <div class="flex items-center gap-1">
-          @if (isAdmin()) {
-            <a
-              class="size-11 rounded-full"
-              hlmBtn
-              routerLink="/admin"
-              size="icon-lg"
-              variant="ghost"
-              [attr.aria-label]="t('home.admin')"
-            >
-              <ng-icon hlm name="lucideShield" size="sm" aria-hidden="true" />
-            </a>
-          }
+<hlm-sheet #sheet="hlmSheet">
+  <app-mobile-shell>
+    <div appShellHeader class="flex items-center justify-between bg-background px-4 pt-4 pb-3">
+      <h1 appTitle>ardoise</h1>
+      <div class="flex items-center gap-1">
+        @if (isAdmin()) {
           <a
             class="size-11 rounded-full"
             hlmBtn
-            routerLink="/settings"
+            routerLink="/admin"
             size="icon-lg"
             variant="ghost"
-            [attr.aria-label]="t('home.settings')"
+            [attr.aria-label]="'home.admin' | transloco"
           >
-            <ng-icon hlm name="lucideSettings" size="sm" aria-hidden="true" />
+            <ng-icon hlm name="lucideShield" size="sm" aria-hidden="true" />
           </a>
-        </div>
+        }
+        <a
+          class="size-11 rounded-full"
+          hlmBtn
+          routerLink="/settings"
+          size="icon-lg"
+          variant="ghost"
+          [attr.aria-label]="'home.settings' | transloco"
+        >
+          <ng-icon hlm name="lucideSettings" size="sm" aria-hidden="true" />
+        </a>
       </div>
+    </div>
 
-      @switch (state().status) {
-        @case ('loading') {
-          <app-page-state state="loading" />
-        }
-        @case ('error') {
+    @switch (state().status) {
+      @case ('loading') {
+        <app-page-state state="loading" />
+      }
+      @case ('error') {
+        <app-page-state
+          state="error"
+          [heading]="'home.loadFailed' | transloco"
+          [description]="'common.checkConnection' | transloco"
+          (retry)="retry()"
+        />
+      }
+      @case ('loaded') {
+        @if (groups().length === 0) {
           <app-page-state
-            state="error"
-            [heading]="t('home.loadFailed')"
-            [description]="t('common.checkConnection')"
-            (retry)="retry()"
-          />
-        }
-        @case ('loaded') {
-          @if (groups().length === 0) {
-            <app-page-state
-              state="empty"
-              [heading]="t('home.empty.title')"
-              [description]="t('home.empty.description')"
-            >
-              <button appPageStateAction hlmBtn hlmSheetTrigger side="bottom" size="xl">
-                {{ t('home.empty.action') }}
-              </button>
-            </app-page-state>
-          } @else {
-            <ul class="flex flex-col divide-y divide-border border-y border-border">
-              @for (group of groups(); track group.id) {
-                <li>
-                  <a class="block" [routerLink]="['/group', group.id]">
-                    <app-list-row size="large">
-                      <app-group-fade appListRowBackdrop [groupId]="group.id" />
-                      <span appListRowTitle>{{ group.name }}</span>
-                      <span appListRowTrailing data-testid="balance-slot">
-                        @let balance = balanceOf(group.id);
-                        @if (balance) {
-                          <app-balance-indicator
-                            [cents]="balance"
-                            [currency]="group.currencyCode"
-                          />
-                        }
-                      </span>
-                    </app-list-row>
-                  </a>
-                </li>
-              }
-            </ul>
-          }
+            state="empty"
+            [heading]="'home.empty.title' | transloco"
+            [description]="'home.empty.description' | transloco"
+          >
+            <button appPageStateAction hlmBtn hlmSheetTrigger side="bottom" size="xl">
+              {{ 'home.empty.action' | transloco }}
+            </button>
+          </app-page-state>
+        } @else {
+          <ul class="flex flex-col divide-y divide-border border-y border-border">
+            @for (group of groups(); track group.id) {
+              <li>
+                <a class="block" [routerLink]="['/group', group.id]">
+                  <app-list-row size="large">
+                    <app-group-fade appListRowBackdrop [groupId]="group.id" />
+                    <span appListRowTitle>{{ group.name }}</span>
+                    <span appListRowTrailing data-testid="balance-slot">
+                      @let balance = balanceOf(group.id);
+                      @if (balance) {
+                        <app-balance-indicator [cents]="balance" [currency]="group.currencyCode" />
+                      }
+                    </span>
+                  </app-list-row>
+                </a>
+              </li>
+            }
+          </ul>
         }
       }
+    }
 
-      <button
-        appShellFab
-        hlmBtn
-        hlmSheetTrigger
-        side="bottom"
-        size="fab"
-        [attr.aria-label]="t('group.create.title')"
-      >
-        <ng-icon hlm name="lucidePlus" size="sm" aria-hidden="true" />
-        <span>{{ t('home.newGroup') }}</span>
-      </button>
-    </app-mobile-shell>
+    <button
+      appShellFab
+      hlmBtn
+      hlmSheetTrigger
+      side="bottom"
+      size="fab"
+      [attr.aria-label]="'group.create.title' | transloco"
+    >
+      <ng-icon hlm name="lucidePlus" size="sm" aria-hidden="true" />
+      <span>{{ 'home.newGroup' | transloco }}</span>
+    </button>
+  </app-mobile-shell>
 
-    <hlm-sheet-content *brnSheetContent [closeLabel]="t('ui.close')">
-      <app-create-group-sheet (created)="refresh()" (closed)="sheet.close()" />
-    </hlm-sheet-content>
-  </hlm-sheet>
-</ng-container>
+  <hlm-sheet-content *brnSheetContent [closeLabel]="'ui.close' | transloco">
+    <app-create-group-sheet (created)="refresh()" (closed)="sheet.close()" />
+  </hlm-sheet-content>
+</hlm-sheet>

@@ -1,59 +1,57 @@
-<ng-container *transloco="let t">
-  <app-mobile-shell>
-    <div appShellHeader class="flex items-center gap-3 bg-background px-4 py-2">
-      @if (editing()) {
-        <button
-          class="size-11 shrink-0 rounded-full"
-          hlmBtn
-          size="icon-lg"
-          type="button"
-          variant="ghost"
-          [attr.aria-label]="t('settings.back')"
-          (click)="backToOptions()"
-        >
-          <ng-icon hlm name="lucideChevronLeft" size="sm" aria-hidden="true" />
-        </button>
-      } @else {
-        <button
-          class="size-11 shrink-0 rounded-full"
-          hlmBtn
-          size="icon-lg"
-          type="button"
-          variant="ghost"
-          [attr.aria-label]="t('settings.signOut.cancel')"
-          (click)="cancel()"
-        >
-          <ng-icon hlm name="lucideX" size="sm" aria-hidden="true" />
-        </button>
-      }
-      @if (draft.group(); as group) {
-        <app-group-chip [groupId]="group.id" [name]="group.name" />
-      }
-    </div>
-
-    <form class="flex min-h-full flex-col gap-6 px-4 pt-10 pb-4" (submit)="next($event)">
-      <div class="flex flex-col gap-2">
-        <div class="flex items-center gap-3">
-          <input
-            #amountInput
-            appFigureInput
-            autocomplete="off"
-            enterkeyhint="next"
-            id="payment-amount"
-            inputmode="numeric"
-            [placeholder]="t('payment.form.amountPlaceholder')"
-            [value]="draft.amountText()"
-            (click)="caretToEnd()"
-            (focus)="caretToEnd()"
-            (input)="typeAmount($event)"
-          />
-          <span appTitle>{{ draft.group()?.currencyCode }}</span>
-        </div>
-        <label appMeta for="payment-amount">{{ t('payment.form.amount') }}</label>
-      </div>
-      <button class="mt-auto w-full" hlmBtn size="xl" type="submit" [disabled]="!canContinue()">
-        {{ editing() ? t('invite.panel.done') : t('payment.form.next') }}
+<app-mobile-shell>
+  <div appShellHeader class="flex items-center gap-3 bg-background px-4 py-2">
+    @if (editing()) {
+      <button
+        class="size-11 shrink-0 rounded-full"
+        hlmBtn
+        size="icon-lg"
+        type="button"
+        variant="ghost"
+        [attr.aria-label]="'settings.back' | transloco"
+        (click)="backToOptions()"
+      >
+        <ng-icon hlm name="lucideChevronLeft" size="sm" aria-hidden="true" />
       </button>
-    </form>
-  </app-mobile-shell>
-</ng-container>
+    } @else {
+      <button
+        class="size-11 shrink-0 rounded-full"
+        hlmBtn
+        size="icon-lg"
+        type="button"
+        variant="ghost"
+        [attr.aria-label]="'settings.signOut.cancel' | transloco"
+        (click)="cancel()"
+      >
+        <ng-icon hlm name="lucideX" size="sm" aria-hidden="true" />
+      </button>
+    }
+    @if (draft.group(); as group) {
+      <app-group-chip [groupId]="group.id" [name]="group.name" />
+    }
+  </div>
+
+  <form class="flex min-h-full flex-col gap-6 px-4 pt-10 pb-4" (submit)="next($event)">
+    <div class="flex flex-col gap-2">
+      <div class="flex items-center gap-3">
+        <input
+          #amountInput
+          appFigureInput
+          autocomplete="off"
+          enterkeyhint="next"
+          id="payment-amount"
+          inputmode="numeric"
+          [placeholder]="'payment.form.amountPlaceholder' | transloco"
+          [value]="draft.amountText()"
+          (click)="caretToEnd()"
+          (focus)="caretToEnd()"
+          (input)="typeAmount($event)"
+        />
+        <span appTitle>{{ draft.group()?.currencyCode }}</span>
+      </div>
+      <label appMeta for="payment-amount">{{ 'payment.form.amount' | transloco }}</label>
+    </div>
+    <button class="mt-auto w-full" hlmBtn size="xl" type="submit" [disabled]="!canContinue()">
+      {{ editing() ? ('invite.panel.done' | transloco) : ('payment.form.next' | transloco) }}
+    </button>
+  </form>
+</app-mobile-shell>

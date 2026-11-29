@@ -17,7 +17,7 @@ import {
   type MeResponse,
   type SettlementResponse,
 } from '@ardoise/shared';
-import { TranslocoDirective } from '@jsverse/transloco';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { provideIcons } from '@ng-icons/core';
 import { lucideChevronLeft } from '@ng-icons/lucide';
 import { BrnSheetImports } from '@spartan-ng/brain/sheet';
@@ -61,7 +61,7 @@ const isNotAccessible = (error: unknown): boolean =>
 @Component({
   selector: 'app-settlement-details',
   imports: [
-    TranslocoDirective,
+    TranslocoPipe,
     RouterLink,
     MobileShellImports,
     GroupChip,

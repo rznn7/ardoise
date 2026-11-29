@@ -1,176 +1,174 @@
-<ng-container *transloco="let t">
-  <hlm-sheet #signOutSheet="hlmSheet" side="bottom" (closed)="resetSignOut()">
-    <app-mobile-shell>
-      <div appShellHeader class="flex items-center gap-3 bg-background px-4 py-2">
-        <button
-          class="size-11 shrink-0 rounded-full"
-          hlmBtn
-          size="icon-lg"
-          type="button"
-          variant="ghost"
-          [attr.aria-label]="t('settings.back')"
-          (click)="back()"
-        >
-          <ng-icon hlm name="lucideChevronLeft" size="sm" aria-hidden="true" />
-        </button>
-        <h1 appTitle>{{ t('settings.title') }}</h1>
-      </div>
+<hlm-sheet #signOutSheet="hlmSheet" side="bottom" (closed)="resetSignOut()">
+  <app-mobile-shell>
+    <div appShellHeader class="flex items-center gap-3 bg-background px-4 py-2">
+      <button
+        class="size-11 shrink-0 rounded-full"
+        hlmBtn
+        size="icon-lg"
+        type="button"
+        variant="ghost"
+        [attr.aria-label]="'settings.back' | transloco"
+        (click)="back()"
+      >
+        <ng-icon hlm name="lucideChevronLeft" size="sm" aria-hidden="true" />
+      </button>
+      <h1 appTitle>{{ 'settings.title' | transloco }}</h1>
+    </div>
 
-      <div class="flex min-h-full flex-col">
-        <section class="flex flex-col gap-2 pt-6" aria-labelledby="profile-heading">
-          <h2 appEyebrow class="px-4" id="profile-heading">{{ t('settings.profile') }}</h2>
-          <hlm-sheet #nameSheet="hlmSheet" side="bottom">
-            <div class="border-y border-border">
-              <button
-                class="block w-full text-left"
-                hlmSheetTrigger
-                type="button"
-                (click)="startRename()"
-              >
-                <app-list-row>
-                  <span appListRowTitle>{{ t('settings.name') }}</span>
-                  <span appListRowTrailing class="flex items-center gap-1 text-muted-foreground">
-                    <span appMeta>{{ name() }}</span>
-                    <ng-icon hlm name="lucideChevronRight" size="sm" aria-hidden="true" />
-                  </span>
-                </app-list-row>
-              </button>
-            </div>
+    <div class="flex min-h-full flex-col">
+      <section class="flex flex-col gap-2 pt-6" aria-labelledby="profile-heading">
+        <h2 appEyebrow class="px-4" id="profile-heading">{{ 'settings.profile' | transloco }}</h2>
+        <hlm-sheet #nameSheet="hlmSheet" side="bottom">
+          <div class="border-y border-border">
+            <button
+              class="block w-full text-left"
+              hlmSheetTrigger
+              type="button"
+              (click)="startRename()"
+            >
+              <app-list-row>
+                <span appListRowTitle>{{ 'settings.name' | transloco }}</span>
+                <span appListRowTrailing class="flex items-center gap-1 text-muted-foreground">
+                  <span appMeta>{{ name() }}</span>
+                  <ng-icon hlm name="lucideChevronRight" size="sm" aria-hidden="true" />
+                </span>
+              </app-list-row>
+            </button>
+          </div>
 
-            <hlm-sheet-content *brnSheetContent [closeLabel]="t('ui.close')">
-              <form
-                class="flex flex-col"
-                (submit)="saveName($event, nameSheet.close.bind(nameSheet))"
-              >
-                <div hlmSheetHeader>
-                  <h3 hlmSheetTitle>{{ t('settings.yourName') }}</h3>
-                  <p hlmSheetDescription>{{ t('settings.nameHint') }}</p>
-                </div>
-                <div class="flex flex-col gap-3 p-4 pb-8">
-                  <input
-                    #nameInput
-                    autocomplete="name"
-                    class="h-11"
-                    enterkeyhint="done"
-                    hlmInput
-                    [attr.aria-label]="t('settings.yourName')"
-                    [maxLength]="nameMaxLength"
-                    [readOnly]="renameState() === 'busy'"
-                    [value]="draft()"
-                    (input)="draft.set(nameInput.value)"
-                  />
-                  @if (renameState() === 'failed') {
-                    <p appError role="alert">{{ t('settings.saveFailed') }}</p>
+          <hlm-sheet-content *brnSheetContent [closeLabel]="'ui.close' | transloco">
+            <form
+              class="flex flex-col"
+              (submit)="saveName($event, nameSheet.close.bind(nameSheet))"
+            >
+              <div hlmSheetHeader>
+                <h3 hlmSheetTitle>{{ 'settings.yourName' | transloco }}</h3>
+                <p hlmSheetDescription>{{ 'settings.nameHint' | transloco }}</p>
+              </div>
+              <div class="flex flex-col gap-3 p-4 pb-8">
+                <input
+                  #nameInput
+                  autocomplete="name"
+                  class="h-11"
+                  enterkeyhint="done"
+                  hlmInput
+                  [attr.aria-label]="'settings.yourName' | transloco"
+                  [maxLength]="nameMaxLength"
+                  [readOnly]="renameState() === 'busy'"
+                  [value]="draft()"
+                  (input)="draft.set(nameInput.value)"
+                />
+                @if (renameState() === 'failed') {
+                  <p appError role="alert">{{ 'settings.saveFailed' | transloco }}</p>
+                }
+                <button hlmBtn size="xl" type="submit" [disabled]="!canSave()">
+                  @if (renameState() === 'busy') {
+                    <hlm-spinner aria-hidden="true" />
+                    {{ 'common.saving' | transloco }}
+                  } @else {
+                    {{ 'common.save' | transloco }}
                   }
-                  <button hlmBtn size="xl" type="submit" [disabled]="!canSave()">
-                    @if (renameState() === 'busy') {
-                      <hlm-spinner aria-hidden="true" />
-                      {{ t('common.saving') }}
-                    } @else {
-                      {{ t('common.save') }}
-                    }
-                  </button>
-                </div>
-              </form>
-            </hlm-sheet-content>
-          </hlm-sheet>
-          <p appMeta class="px-4">{{ t('settings.nameHint') }}</p>
-        </section>
+                </button>
+              </div>
+            </form>
+          </hlm-sheet-content>
+        </hlm-sheet>
+        <p appMeta class="px-4">{{ 'settings.nameHint' | transloco }}</p>
+      </section>
 
-        <section class="flex flex-col gap-2 px-4 pt-6" aria-labelledby="theme-heading">
-          <h2 appEyebrow id="theme-heading">{{ t('settings.theme.title') }}</h2>
-          <div
-            aria-labelledby="theme-heading"
-            class="w-full"
-            hlmToggleGroup
-            type="single"
-            variant="outline"
-            [nullable]="false"
-            [value]="theme.preference()"
-            (valueChange)="selectTheme($event)"
-          >
-            <button class="h-11 flex-1" hlmToggleGroupItem value="system">
-              {{ t('settings.theme.system') }}
-            </button>
-            <button class="h-11 flex-1" hlmToggleGroupItem value="light">
-              {{ t('settings.theme.light') }}
-            </button>
-            <button class="h-11 flex-1" hlmToggleGroupItem value="dark">
-              {{ t('settings.theme.dark') }}
-            </button>
-          </div>
-        </section>
-
-        <section class="flex flex-col gap-2 px-4 pt-6" aria-labelledby="language-heading">
-          <h2 appEyebrow id="language-heading">{{ t('settings.language.title') }}</h2>
-          <div
-            aria-labelledby="language-heading"
-            class="w-full"
-            hlmToggleGroup
-            type="single"
-            variant="outline"
-            [nullable]="false"
-            [value]="language.preference()"
-            (valueChange)="selectLanguage($event)"
-          >
-            <button class="h-11 flex-1" hlmToggleGroupItem value="system">
-              {{ t('settings.language.system') }}
-            </button>
-            @for (option of languages; track option.code) {
-              <button
-                class="h-11 flex-1"
-                hlmToggleGroupItem
-                [attr.lang]="option.code"
-                [value]="option.code"
-              >
-                {{ option.nativeName }}
-              </button>
-            }
-          </div>
-        </section>
-
-        <div class="mt-8 border-y border-border">
-          <button class="block w-full text-left" hlmSheetTrigger type="button">
-            <app-list-row>
-              <span appListRowTitle class="text-destructive">{{
-                t('settings.signOut.action')
-              }}</span>
-            </app-list-row>
+      <section class="flex flex-col gap-2 px-4 pt-6" aria-labelledby="theme-heading">
+        <h2 appEyebrow id="theme-heading">{{ 'settings.theme.title' | transloco }}</h2>
+        <div
+          aria-labelledby="theme-heading"
+          class="w-full"
+          hlmToggleGroup
+          type="single"
+          variant="outline"
+          [nullable]="false"
+          [value]="theme.preference()"
+          (valueChange)="selectTheme($event)"
+        >
+          <button class="h-11 flex-1" hlmToggleGroupItem value="system">
+            {{ 'settings.theme.system' | transloco }}
+          </button>
+          <button class="h-11 flex-1" hlmToggleGroupItem value="light">
+            {{ 'settings.theme.light' | transloco }}
+          </button>
+          <button class="h-11 flex-1" hlmToggleGroupItem value="dark">
+            {{ 'settings.theme.dark' | transloco }}
           </button>
         </div>
+      </section>
 
-        <p appMeta class="mt-auto px-4 pt-10 pb-4 text-center">{{ version.label() }}</p>
-      </div>
-    </app-mobile-shell>
-
-    <hlm-sheet-content *brnSheetContent [closeLabel]="t('ui.close')">
-      <div hlmSheetHeader>
-        <h3 hlmSheetTitle>{{ t('settings.signOut.title') }}</h3>
-        <p hlmSheetDescription>{{ t('settings.signOut.description') }}</p>
-      </div>
-      <div class="flex flex-col gap-3 p-4 pb-8">
-        @if (signOutState() === 'failed') {
-          <p appError role="alert">{{ t('settings.signOut.failed') }}</p>
-        }
-        <button
-          hlmBtn
-          size="xl"
-          type="button"
-          variant="destructive"
-          [disabled]="signOutState() === 'busy'"
-          (click)="signOut()"
+      <section class="flex flex-col gap-2 px-4 pt-6" aria-labelledby="language-heading">
+        <h2 appEyebrow id="language-heading">{{ 'settings.language.title' | transloco }}</h2>
+        <div
+          aria-labelledby="language-heading"
+          class="w-full"
+          hlmToggleGroup
+          type="single"
+          variant="outline"
+          [nullable]="false"
+          [value]="language.preference()"
+          (valueChange)="selectLanguage($event)"
         >
-          @if (signOutState() === 'busy') {
-            <hlm-spinner aria-hidden="true" />
-            {{ t('settings.signOut.busy') }}
-          } @else {
-            {{ t('settings.signOut.action') }}
+          <button class="h-11 flex-1" hlmToggleGroupItem value="system">
+            {{ 'settings.language.system' | transloco }}
+          </button>
+          @for (option of languages; track option.code) {
+            <button
+              class="h-11 flex-1"
+              hlmToggleGroupItem
+              [attr.lang]="option.code"
+              [value]="option.code"
+            >
+              {{ option.nativeName }}
+            </button>
           }
-        </button>
-        <button hlmBtn size="xl" type="button" variant="outline" (click)="signOutSheet.close()">
-          {{ t('settings.signOut.cancel') }}
+        </div>
+      </section>
+
+      <div class="mt-8 border-y border-border">
+        <button class="block w-full text-left" hlmSheetTrigger type="button">
+          <app-list-row>
+            <span appListRowTitle class="text-destructive">{{
+              'settings.signOut.action' | transloco
+            }}</span>
+          </app-list-row>
         </button>
       </div>
-    </hlm-sheet-content>
-  </hlm-sheet>
-</ng-container>
+
+      <p appMeta class="mt-auto px-4 pt-10 pb-4 text-center">{{ version.label() }}</p>
+    </div>
+  </app-mobile-shell>
+
+  <hlm-sheet-content *brnSheetContent [closeLabel]="'ui.close' | transloco">
+    <div hlmSheetHeader>
+      <h3 hlmSheetTitle>{{ 'settings.signOut.title' | transloco }}</h3>
+      <p hlmSheetDescription>{{ 'settings.signOut.description' | transloco }}</p>
+    </div>
+    <div class="flex flex-col gap-3 p-4 pb-8">
+      @if (signOutState() === 'failed') {
+        <p appError role="alert">{{ 'settings.signOut.failed' | transloco }}</p>
+      }
+      <button
+        hlmBtn
+        size="xl"
+        type="button"
+        variant="destructive"
+        [disabled]="signOutState() === 'busy'"
+        (click)="signOut()"
+      >
+        @if (signOutState() === 'busy') {
+          <hlm-spinner aria-hidden="true" />
+          {{ 'settings.signOut.busy' | transloco }}
+        } @else {
+          {{ 'settings.signOut.action' | transloco }}
+        }
+      </button>
+      <button hlmBtn size="xl" type="button" variant="outline" (click)="signOutSheet.close()">
+        {{ 'settings.signOut.cancel' | transloco }}
+      </button>
+    </div>
+  </hlm-sheet-content>
+</hlm-sheet>

@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { type AdminGroup } from '@ardoise/shared';
-import { TranslocoDirective } from '@jsverse/transloco';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { provideIcons } from '@ng-icons/core';
 import { lucideChevronLeft } from '@ng-icons/lucide';
 import { BrnSheetImports } from '@spartan-ng/brain/sheet';
@@ -42,7 +42,7 @@ const capitalised = (text: string): string => text.charAt(0).toUpperCase() + tex
 @Component({
   selector: 'app-admin-group',
   imports: [
-    TranslocoDirective,
+    TranslocoPipe,
     RouterLink,
     MobileShellImports,
     ListRowImports,
