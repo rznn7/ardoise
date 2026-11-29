@@ -80,6 +80,7 @@
   "feed.updateFailed": "Impossible de modifier le paiement",
   "group.addPayment": "Ajouter un paiement",
   "group.backToGroups": "Retour aux groupes",
+  "group.balance.owedToYou": "On vous doit",
   "group.balance.settledUp": "À jour",
   "group.balance.youOwe": "Vous devez",
   "group.create.action": "Créer",
