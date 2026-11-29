@@ -20,7 +20,6 @@ import {
   type PaymentResponse,
   type UpdatePaymentBody,
 } from '@ardoise/shared';
-import { TranslocoService } from '@jsverse/transloco';
 import { provideIcons } from '@ng-icons/core';
 import { lucideChevronLeft } from '@ng-icons/lucide';
 import { BrnSheetImports } from '@spartan-ng/brain/sheet';
@@ -137,7 +136,6 @@ export class PaymentDetails {
   private readonly goBack = injectGoBack();
   private readonly toast = inject(ToastService);
   private readonly language = inject(LanguageService);
-  private readonly transloco = inject(TranslocoService);
   private leaving = false;
 
   readonly groupId = input.required({ transform: numberAttribute });
@@ -174,7 +172,7 @@ export class PaymentDetails {
     return [...state.members.filter(isMe), ...state.members.filter((m) => !isMe(m))].map(
       (member) => ({
         memberId: member.id,
-        name: isMe(member) ? this.transloco.translate('common.yuo') : member.name,
+        name: isMe(member) ? this.language.translator().translate('common.you') : member.name,
         amount: amounts.get(member.id) ?? null,
       }),
     );
