@@ -16,6 +16,8 @@ const RELATIVE_PARENT_IMPORTS = {
   message: 'Use src/... absolute imports instead of relative parents.',
 };
 
+const RAW_TEXT_MESSAGE = 'User-visible text must go through the t pipe.';
+
 const FEATURE_FILES = ['src/app/**/*.html', 'src/app/**/*.ts'];
 const BUILDING_BLOCK_FILES = ['src/app/shared/ui/**', 'src/app/shared/variants/**'];
 
@@ -116,6 +118,25 @@ module.exports = defineConfig([
     extends: [angular.configs.templateRecommended, angular.configs.templateAccessibility],
     rules: {
       '@angular-eslint/template/attributes-order': 'error',
+    },
+  },
+  {
+    files: ['src/app/**/*.html'],
+    ignores: ['src/app/**/*.spec.ts/**'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        { selector: 'Text[value=/\\p{L}/u]', message: RAW_TEXT_MESSAGE },
+        {
+          selector: 'BoundText[value.source=/^[^{]*\\p{L}|\\}\\}[^{]*\\p{L}/u]',
+          message: RAW_TEXT_MESSAGE,
+        },
+        {
+          selector:
+            'Element > TextAttribute[name=/^(placeholder|title|alt|aria-label)$/][value=/\\p{L}/u]',
+          message: RAW_TEXT_MESSAGE,
+        },
+      ],
     },
   },
   {

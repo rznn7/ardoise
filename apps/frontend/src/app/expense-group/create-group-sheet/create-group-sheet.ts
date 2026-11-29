@@ -13,6 +13,8 @@ import { AppTextImports } from 'src/app/shared/ui/text/text';
 type SheetState =
   { step: 'form'; status: 'idle' | 'submitting' | 'error' } | { step: 'invite'; groupId: number };
 
+const CURRENCIES = ['EUR', 'USD', 'GBP', 'CHF'] as const;
+
 @Component({
   selector: 'app-create-group-sheet',
   imports: [
@@ -34,6 +36,7 @@ export class CreateGroupSheet {
   readonly closed = output();
 
   readonly name = signal('');
+  readonly currencies = CURRENCIES;
   readonly currencyCode = signal('EUR');
   readonly state = signal<SheetState>({ step: 'form', status: 'idle' });
 

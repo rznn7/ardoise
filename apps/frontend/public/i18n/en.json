@@ -45,6 +45,7 @@
   "admin.user.signedInOn": "Signed in {date}",
   "admin.user.thisDevice": "This device",
   "admin.users": "Users",
+  "app.name": "ardoise",
   "auth.login.action": "Login with passkey",
   "auth.login.busy": "Login in...",
   "auth.login.retry": "Login failed. Retry?",

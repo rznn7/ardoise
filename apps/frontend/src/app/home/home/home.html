@@ -1,7 +1,7 @@
 <hlm-sheet #sheet="hlmSheet">
   <app-mobile-shell>
     <div appShellHeader class="flex items-center justify-between bg-background px-4 pt-4 pb-3">
-      <h1 appTitle>ardoise</h1>
+      <h1 appTitle>{{ 'app.name' | t }}</h1>
       <div class="flex items-center gap-1">
         @if (isAdmin()) {
           <a

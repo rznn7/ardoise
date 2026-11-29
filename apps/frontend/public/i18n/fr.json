@@ -45,6 +45,7 @@
   "admin.user.signedInOn": "Connecté le {date}",
   "admin.user.thisDevice": "Cet appareil",
   "admin.users": "Utilisateurs",
+  "app.name": "ardoise",
   "auth.login.action": "Se connecter avec une clé d’accès",
   "auth.login.busy": "Connexion…",
   "auth.login.retry": "Échec de la connexion. Réessayer ?",

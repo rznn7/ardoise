@@ -27,10 +27,9 @@
         [value]="currencyCode()"
         (valueChange)="currencyCode.set($event ?? 'EUR')"
       >
-        <option hlmNativeSelectOption value="EUR">EUR</option>
-        <option hlmNativeSelectOption value="USD">USD</option>
-        <option hlmNativeSelectOption value="GBP">GBP</option>
-        <option hlmNativeSelectOption value="CHF">CHF</option>
+        @for (currency of currencies; track currency) {
+          <option hlmNativeSelectOption [value]="currency">{{ currency }}</option>
+        }
       </hlm-native-select>
     </div>
     <button
