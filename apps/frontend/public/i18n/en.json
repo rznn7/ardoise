@@ -100,8 +100,7 @@
     "split": {
       "equal": "Equally",
       "shares": "By shares",
-      "percent": "By percentage",
-      "exact": "Exact amounts"
+      "percent": "By percentage"
     },
     "form": {
       "percentTotal": "{entered} of {target} %",

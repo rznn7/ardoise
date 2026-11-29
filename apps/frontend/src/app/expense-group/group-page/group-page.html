@@ -108,9 +108,7 @@
               [value]="tab()"
               (valueChange)="selectTab($event)"
             >
-              <button class="h-11 flex-1" hlmToggleGroupItem value="payments">
-                {{ 'group.tabs.payments' | transloco }}
-              </button>
+              <button class="h-11 flex-1" hlmToggleGroupItem value="payments">Payments</button>
               <button class="h-11 flex-1" hlmToggleGroupItem value="balances">
                 {{ 'group.tabs.balances' | transloco }}
               </button>
@@ -213,7 +211,7 @@
                                     <span appListRowMeta>{{
                                       row.pending
                                         ? ('common.saving' | transloco)
-                                        : ('group.feed.repayment' | transloco)
+                                        : ('group.feed.repaymnt' | transloco)
                                     }}</span>
                                     <app-money-amount
                                       appListRowTrailing

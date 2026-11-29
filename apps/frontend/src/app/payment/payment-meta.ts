@@ -1,14 +1,7 @@
-import { type GroupMember, type PaymentResponse, type SplitType } from '@ardoise/shared';
+import { type GroupMember, type PaymentResponse } from '@ardoise/shared';
 import { type Translator } from 'src/app/shared/i18n/translation-key';
 
 import { shortDay } from './day-label';
-
-export const SPLIT_LABEL_KEYS: Readonly<Record<SplitType, string>> = {
-  equal: 'payment.split.equal',
-  shares: 'payment.split.shares',
-  percent: 'payment.split.percent',
-  exact: 'payment.split.exact',
-};
 
 export function paymentMeta(
   payment: Pick<PaymentResponse, 'payerMemberId' | 'paidAt' | 'splitType'>,
@@ -24,6 +17,6 @@ export function paymentMeta(
   return [
     tr.translate('payment.meta.paidBy', { name }),
     shortDay(payment.paidAt, tr.locale),
-    tr.translate(SPLIT_LABEL_KEYS[payment.splitType]),
+    tr.translate('payment.split.' + payment.splitType),
   ].join(' · ');
 }

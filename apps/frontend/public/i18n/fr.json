@@ -100,8 +100,7 @@
     "split": {
       "equal": "Équitable",
       "shares": "Par parts",
-      "percent": "En pourcentage",
-      "exact": "Montants exacts"
+      "percent": "En pourcentage"
     },
     "form": {
       "percentTotal": "{entered} sur {target} %",
@@ -255,7 +254,6 @@
     "sheetTitle": "Groupe",
     "balance": {
       "youOwe": "Vous devez",
-      "owedToYou": "On vous doit",
       "settledUp": "À jour"
     },
     "justYou": "Vous seul pour l’instant",
