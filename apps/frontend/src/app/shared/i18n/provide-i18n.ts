@@ -13,10 +13,9 @@ export function provideI18n(): EnvironmentProviders[] {
       config: {
         availableLangs: AVAILABLE_LANGS,
         defaultLang: DEFAULT_LANGUAGE,
-        fallbackLang: DEFAULT_LANGUAGE,
         reRenderOnLangChange: true,
         prodMode: !isDevMode(),
-        missingHandler: { useFallbackTranslation: true, logMissingKey: false },
+        missingHandler: { logMissingKey: false },
       },
       loader: JsonTranslationLoader,
     }),
