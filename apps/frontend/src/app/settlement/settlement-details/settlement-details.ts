@@ -18,7 +18,6 @@ import {
   type SettlementResponse,
 } from '@ardoise/shared';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { marker } from '@jsverse/transloco-keys-manager/marker';
 import { provideIcons } from '@ng-icons/core';
 import { lucideChevronLeft } from '@ng-icons/lucide';
 import { BrnSheetImports } from '@spartan-ng/brain/sheet';
@@ -164,7 +163,7 @@ export class SettlementDetails {
   private leaveBecauseUndone(): void {
     if (this.leaving) return;
     this.leaving = true;
-    this.toast.message(this.language.translator().translate(marker('settlement.undone.title')));
+    this.toast.message(this.language.translator().translate('settlement.undone.title'));
     this.goBack(this.groupUrl());
   }
 

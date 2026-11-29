@@ -2,7 +2,6 @@ import { Component, effect, inject, input, signal, untracked } from '@angular/co
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { type AdminOverview } from '@ardoise/shared';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { marker } from '@jsverse/transloco-keys-manager/marker';
 import { provideIcons } from '@ng-icons/core';
 import { lucideChevronLeft, lucideChevronRight } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
@@ -69,8 +68,8 @@ export class AdminOverviewPage {
 
   protected groupMeta(group: AdminOverview['groups'][number]): string {
     const { translate } = this.language.translator();
-    const members = translate(marker('admin.members'), { count: group.memberCount });
-    const payments = translate(marker('admin.dates.payments'), { count: group.paymentCount });
+    const members = translate('admin.members', { count: group.memberCount });
+    const payments = translate('admin.dates.payments', { count: group.paymentCount });
     return `${members} · ${payments} · ${group.currencyCode}`;
   }
 

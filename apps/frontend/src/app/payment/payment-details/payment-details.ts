@@ -21,7 +21,6 @@ import {
   type UpdatePaymentBody,
 } from '@ardoise/shared';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { marker } from '@jsverse/transloco-keys-manager/marker';
 import { provideIcons } from '@ng-icons/core';
 import { lucideChevronLeft } from '@ng-icons/lucide';
 import { BrnSheetImports } from '@spartan-ng/brain/sheet';
@@ -173,9 +172,7 @@ export class PaymentDetails {
     return [...state.members.filter(isMe), ...state.members.filter((m) => !isMe(m))].map(
       (member) => ({
         memberId: member.id,
-        name: isMe(member)
-          ? this.language.translator().translate(marker('common.you'))
-          : member.name,
+        name: isMe(member) ? this.language.translator().translate('common.you') : member.name,
         amount: amounts.get(member.id) ?? null,
       }),
     );
@@ -245,7 +242,7 @@ export class PaymentDetails {
   private leaveBecauseDeleted(): void {
     if (this.leaving) return;
     this.leaving = true;
-    this.toast.message(this.language.translator().translate(marker('payment.details.deleted')));
+    this.toast.message(this.language.translator().translate('payment.details.deleted'));
     this.goBack(this.groupUrl());
   }
 

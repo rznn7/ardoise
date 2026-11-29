@@ -5,7 +5,6 @@ import {
   type SettlementResponse,
   type TransferResponse,
 } from '@ardoise/shared';
-import { marker } from '@jsverse/transloco-keys-manager/marker';
 import { settlementLabel } from 'src/app/settlement/settlement-label';
 import { type Translator } from 'src/app/shared/i18n/translation-key';
 
@@ -39,7 +38,7 @@ const myMemberId = (members: readonly GroupMember[], meUserId: number): number |
   members.find((member) => member.userId === meUserId)?.id;
 
 const nameOf = (members: readonly GroupMember[], memberId: number, tr: Translator): string =>
-  members.find((member) => member.id === memberId)?.name ?? tr.translate(marker('common.someone'));
+  members.find((member) => member.id === memberId)?.name ?? tr.translate('common.someone');
 
 export function memberRows(
   balances: readonly MemberBalanceResponse[],
@@ -53,7 +52,7 @@ export function memberRows(
     .map(({ memberId, amount }) => ({
       memberId,
       amount,
-      name: memberId === me ? tr.translate(marker('common.you')) : nameOf(members, memberId, tr),
+      name: memberId === me ? tr.translate('common.you') : nameOf(members, memberId, tr),
       ratio: largest === 0 ? 0 : amount / largest,
       isMe: memberId === me,
     }))
@@ -84,20 +83,20 @@ export function repaymentRows(
       if (fromMemberId === me)
         return {
           ...base,
-          label: tr.translate(marker('balance.rows.youPay'), { name: to }),
-          confirmLabel: tr.translate(marker('balance.rows.iPaid'), { name: to }),
+          label: tr.translate('balance.rows.youPay', { name: to }),
+          confirmLabel: tr.translate('balance.rows.iPaid', { name: to }),
           mine: true,
         };
       if (toMemberId === me)
         return {
           ...base,
-          label: tr.translate(marker('balance.rows.paysYou'), { name: from }),
-          confirmLabel: tr.translate(marker('balance.rows.paidMe'), { name: from }),
+          label: tr.translate('balance.rows.paysYou', { name: from }),
+          confirmLabel: tr.translate('balance.rows.paidMe', { name: from }),
           mine: true,
         };
       return {
         ...base,
-        label: tr.translate(marker('balance.rows.pays'), { from, to }),
+        label: tr.translate('balance.rows.pays', { from, to }),
         confirmLabel: null,
         mine: false,
       };

@@ -10,13 +10,11 @@ import {
   type SettlementResponse,
   type UpdatePaymentBody,
 } from '@ardoise/shared';
-import { marker } from '@jsverse/transloco-keys-manager/marker';
 import { defer, type Observable, of, switchMap } from 'rxjs';
 import { PaymentApiService } from 'src/app/payment/payment-api.service';
 import { DoneStore } from 'src/app/settlement/done-store';
 import { SettlementApiService } from 'src/app/settlement/settlement-api.service';
 import { LanguageService } from 'src/app/shared/i18n/language.service';
-import { type TranslationKey } from 'src/app/shared/i18n/translation-key';
 import { type More, PagedList } from 'src/app/shared/paged-list';
 import { RealtimeService } from 'src/app/shared/realtime/realtime.service';
 import { ToastService } from 'src/app/shared/toast.service';
@@ -200,7 +198,7 @@ export class FeedStore {
       },
       error: () => {
         settle();
-        this.toast.error(this.translate(marker('feed.saveFailed')));
+        this.toast.error(this.translate('feed.saveFailed'));
       },
     });
   }
@@ -230,7 +228,7 @@ export class FeedStore {
       error: () => {
         this.confirmedUpdates.delete(id);
         settle();
-        this.toast.error(this.translate(marker('feed.updateFailed')));
+        this.toast.error(this.translate('feed.updateFailed'));
       },
     });
   }
@@ -254,7 +252,7 @@ export class FeedStore {
       },
       error: () => {
         settle();
-        this.toast.error(this.translate(marker('feed.deleteFailed')));
+        this.toast.error(this.translate('feed.deleteFailed'));
       },
     });
   }
@@ -296,7 +294,7 @@ export class FeedStore {
       },
       error: () => {
         settle();
-        this.toast.error(this.translate(marker('feed.recordFailed')));
+        this.toast.error(this.translate('feed.recordFailed'));
       },
     });
   }
@@ -323,7 +321,7 @@ export class FeedStore {
       error: () => {
         this.done.unhide(id);
         settle();
-        this.toast.error(this.translate(marker('feed.undoFailed')));
+        this.toast.error(this.translate('feed.undoFailed'));
         this.loadFirst(groupId);
         this.done.loadFirst(groupId);
       },
@@ -462,7 +460,7 @@ export class FeedStore {
     );
   }
 
-  private translate(key: TranslationKey): string {
+  private translate(key: string): string {
     return this.language.translator().translate(key);
   }
 }

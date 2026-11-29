@@ -4,12 +4,12 @@
   "compilerOptions": {
     "experimentalDecorators": true,
     "importHelpers": true,
-    "resolveJsonModule": true,
     "target": "ES2022",
     "module": "preserve",
     "rootDir": "../..",
     "paths": {
       "src/*": ["./src/*"],
+      "public/*": ["./public/*"],
       "@ardoise/shared": ["../../libs/shared/src/index.ts"],
       "@spartan-ng/helm/button": ["./libs/ui/button/src/index.ts"],
       "@spartan-ng/helm/utils": ["./libs/ui/utils/src/index.ts"],

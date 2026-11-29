@@ -1,16 +1,13 @@
-import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
 import { type Translation, type TranslocoLoader } from '@jsverse/transloco';
-
-const files: Readonly<Record<string, () => Promise<{ default: Translation }>>> = {
-  en: () => import('src/i18n/en.json'),
-  fr: () => import('src/i18n/fr.json'),
-};
+import { type Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class JsonTranslationLoader implements TranslocoLoader {
-  async getTranslation(lang: string): Promise<Translation> {
-    const load = files[lang];
-    if (load === undefined) throw new Error(`No translations for ${lang}`);
-    return (await load()).default;
+  private readonly http = inject(HttpClient);
+
+  getTranslation(lang: string): Observable<Translation> {
+    return this.http.get<Translation>(`/i18n/${lang}.json`);
   }
 }

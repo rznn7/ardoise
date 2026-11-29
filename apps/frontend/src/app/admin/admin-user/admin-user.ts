@@ -12,7 +12,6 @@ import {
 import { RouterLink } from '@angular/router';
 import { type AdminUser } from '@ardoise/shared';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { marker } from '@jsverse/transloco-keys-manager/marker';
 import { provideIcons } from '@ng-icons/core';
 import { lucideChevronLeft } from '@ng-icons/lucide';
 import { BrnSheetImports } from '@spartan-ng/brain/sheet';
@@ -91,16 +90,16 @@ export class AdminUserPage {
 
   protected groupMeta(group: AdminUser['groups'][number]): string {
     const { translate } = this.language.translator();
-    const members = translate(marker('admin.members'), { count: group.memberCount });
+    const members = translate('admin.members', { count: group.memberCount });
     const role = group.isModerator
-      ? translate(marker('admin.user.moderator'))
-      : translate(marker('admin.user.member'));
+      ? translate('admin.user.moderator')
+      : translate('admin.user.member');
     return `${role} · ${members}`;
   }
 
   protected sessionMeta(session: AdminSession): string {
     const tr = this.language.translator();
-    const signedIn = tr.translate(marker('admin.user.signedInOn'), {
+    const signedIn = tr.translate('admin.user.signedInOn', {
       date: shortDate(session.issuedAt, tr.locale),
     });
     return `${signedIn} · ${expiresIn(session.expiresAt, new Date(), tr)}`;
@@ -112,7 +111,7 @@ export class AdminUserPage {
 
   private joined(iso: string): string {
     const tr = this.language.translator();
-    return tr.translate(marker('admin.user.joined'), { date: shortDate(iso, tr.locale) });
+    return tr.translate('admin.user.joined', { date: shortDate(iso, tr.locale) });
   }
 
   protected confirmRevoke(): void {
@@ -126,7 +125,7 @@ export class AdminUserPage {
           next.delete(session.id);
           return next;
         });
-        this.toast.error(this.language.translator().translate(marker('admin.user.revokeFailed')));
+        this.toast.error(this.language.translator().translate('admin.user.revokeFailed'));
       },
     });
   }

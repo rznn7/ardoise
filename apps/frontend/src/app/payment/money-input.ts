@@ -1,4 +1,3 @@
-import { marker } from '@jsverse/transloco-keys-manager/marker';
 import { dateFormat, numberFormat } from 'src/app/shared/i18n/intl-cache';
 import { type Translator } from 'src/app/shared/i18n/translation-key';
 
@@ -63,6 +62,6 @@ export const formatPercentInput = (basisPoints: number, locale: string): string 
 const TITLE_DAY: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short' };
 
 export const defaultTitle = (date: Date, tr: Translator): string =>
-  tr.translate(marker('payment.defaultTitle'), {
+  tr.translate('payment.defaultTitle', {
     date: dateFormat(tr.locale, TITLE_DAY).format(date),
   });
