@@ -11,6 +11,11 @@ const globals = require('globals');
 
 const TEMPLATE_RULES_DOC = 'See docs/design.md#template-rules.';
 
+const RELATIVE_PARENT_IMPORTS = {
+  group: ['../*', '../**'],
+  message: 'Use src/... absolute imports instead of relative parents.',
+};
+
 const FEATURE_FILES = ['src/app/**/*.html', 'src/app/**/*.ts'];
 const BUILDING_BLOCK_FILES = ['src/app/shared/ui/**', 'src/app/shared/variants/**'];
 
@@ -81,15 +86,22 @@ module.exports = defineConfig([
       'no-restricted-imports': [
         'error',
         {
-          patterns: [
+          paths: [
             {
-              group: ['../*', '../**'],
-              message: 'Use src/... absolute imports instead of relative parents.',
+              name: '@jsverse/transloco',
+              message: 'Translate through LanguageService.translator() or the t pipe.',
             },
           ],
+          patterns: [RELATIVE_PARENT_IMPORTS],
         },
       ],
       'prettier/prettier': ['error', { endOfLine: 'auto' }],
+    },
+  },
+  {
+    files: ['src/app/shared/i18n/**', 'src/test-providers.ts'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: [RELATIVE_PARENT_IMPORTS] }],
     },
   },
   {
