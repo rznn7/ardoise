@@ -162,6 +162,7 @@
   "payment.meta.someone": "quelqu’un",
   "payment.meta.you": "vous",
   "payment.split.equal": "Équitable",
+  "payment.split.exact": "Montants exacts",
   "payment.split.percent": "En pourcentage",
   "payment.split.shares": "Par parts",
   "settings.back": "Retour",

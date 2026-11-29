@@ -162,6 +162,7 @@
   "payment.meta.someone": "someone",
   "payment.meta.you": "you",
   "payment.split.equal": "Equally",
+  "payment.split.exact": "Exact amounts",
   "payment.split.percent": "By percentage",
   "payment.split.shares": "By shares",
   "settings.back": "Back",
