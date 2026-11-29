@@ -15,6 +15,7 @@ import { PaymentApiService } from 'src/app/payment/payment-api.service';
 import { DoneStore } from 'src/app/settlement/done-store';
 import { SettlementApiService } from 'src/app/settlement/settlement-api.service';
 import { LanguageService } from 'src/app/shared/i18n/language.service';
+import { type TranslationKey } from 'src/app/shared/i18n/translation-key';
 import { type More, PagedList } from 'src/app/shared/paged-list';
 import { RealtimeService } from 'src/app/shared/realtime/realtime.service';
 import { ToastService } from 'src/app/shared/toast.service';
@@ -460,7 +461,7 @@ export class FeedStore {
     );
   }
 
-  private translate(key: string): string {
+  private translate(key: TranslationKey): string {
     return this.language.translator().translate(key);
   }
 }

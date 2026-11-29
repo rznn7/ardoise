@@ -1,5 +1,5 @@
 import { type GroupMember, type PaymentResponse } from '@ardoise/shared';
-import { type Translator } from 'src/app/shared/i18n/translation-key';
+import { type TranslationKey, type Translator } from 'src/app/shared/i18n/translation-key';
 
 import { shortDay } from './day-label';
 
@@ -17,6 +17,6 @@ export function paymentMeta(
   return [
     tr.translate('payment.meta.paidBy', { name }),
     shortDay(payment.paidAt, tr.locale),
-    tr.translate('payment.split.' + payment.splitType),
+    tr.translate(('payment.split.' + payment.splitType) as TranslationKey),
   ].join(' · ');
 }

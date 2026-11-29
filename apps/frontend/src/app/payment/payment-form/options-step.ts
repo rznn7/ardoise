@@ -14,6 +14,7 @@ import { FeedStore } from 'src/app/feed/feed-store';
 import { formatPercentInput } from 'src/app/payment/money-input';
 import { PaymentDraft } from 'src/app/payment/payment-draft';
 import { LanguageService } from 'src/app/shared/i18n/language.service';
+import { type TranslationKey } from 'src/app/shared/i18n/translation-key';
 import { injectGoBack } from 'src/app/shared/navigation/back';
 import { GroupChip } from 'src/app/shared/ui/group-chip/group-chip';
 import { MobileShellImports } from 'src/app/shared/ui/mobile-shell/mobile-shell';
@@ -26,7 +27,7 @@ interface SplitRow {
   readonly name: string;
 }
 
-const SPLIT_MODES: readonly { readonly type: SplitType; readonly labelKey: string }[] = [
+const SPLIT_MODES: readonly { readonly type: SplitType; readonly labelKey: TranslationKey }[] = [
   { type: 'equal', labelKey: 'payment.form.split.equal' },
   { type: 'shares', labelKey: 'payment.form.split.shares' },
   { type: 'percent', labelKey: 'payment.form.split.percent' },
