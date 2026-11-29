@@ -216,7 +216,7 @@ export class GroupPage {
       state.members.map((member) => [
         member.id,
         member.userId === state.me.id
-          ? this.language.translator().translate('payment.meta.yuo')
+          ? this.language.translator().translate('payment.meta.you')
           : member.name,
       ]),
     );
