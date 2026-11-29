@@ -108,7 +108,9 @@
               [value]="tab()"
               (valueChange)="selectTab($event)"
             >
-              <button class="h-11 flex-1" hlmToggleGroupItem value="payments">Payments</button>
+              <button class="h-11 flex-1" hlmToggleGroupItem value="payments">
+                {{ 'group.tabs.payments' | t }}
+              </button>
               <button class="h-11 flex-1" hlmToggleGroupItem value="balances">
                 {{ 'group.tabs.balances' | t }}
               </button>
